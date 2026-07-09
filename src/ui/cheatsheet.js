@@ -64,3 +64,20 @@ export function initCheatSheet(containerId) {
     cheatSheetEl.appendChild(bodyEl);
     container.appendChild(cheatSheetEl);
 }
+
+/**
+ * Menyembunyikan atau menampilkan panel Cheat Sheet di UI.
+ * @param {boolean} isVisible 
+ */
+export function toggleCheatSheetVisibility(isVisible) {
+    // The panel container holding both Cheat Sheet and Output console is #rightPanel.
+    // However, we just want to hide the Cheat Sheet specifically.
+    const cheatSheet = document.getElementById('cheatSheetContainer');
+    if (cheatSheet) {
+        if (isVisible) {
+            cheatSheet.classList.remove('hidden');
+        } else {
+            cheatSheet.classList.add('hidden');
+        }
+    }
+}

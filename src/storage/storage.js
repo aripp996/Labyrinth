@@ -7,8 +7,10 @@
 const KEYS = {
     USERS: 'users',
     UNLOCKED_LEVEL: 'unlockedLevel',
-    LANGUAGE: 'language',
-    LAST_LEVEL: 'lastLevel'
+    LAST_LEVEL: 'lastLevel',
+    PREF_CHEAT_SHEET: 'pref_cheat_sheet',
+    PREF_SOUND: 'pref_sound',
+    PREF_HINTS: 'pref_hints'
 };
 
 /* ---------------------------- USERS ---------------------------- */
@@ -45,15 +47,26 @@ export function setUnlockedLevel(index) {
     localStorage.setItem(KEYS.UNLOCKED_LEVEL, index);
 }
 
-/* ---------------------------- LANGUAGE ---------------------------- */
-
-export function getLanguage() {
-    return localStorage.getItem(KEYS.LANGUAGE);
+/* ---------------------------- PREFERENCES -------------------------- */
+// Default to true for most features unless explicitly set to 'false'
+export function getPref(key) {
+    const val = localStorage.getItem(key);
+    return val !== 'false';
 }
 
-export function setLanguage(language) {
-    localStorage.setItem(KEYS.LANGUAGE, language);
+export function setPref(key, booleanValue) {
+    localStorage.setItem(key, booleanValue ? 'true' : 'false');
 }
+
+export function getPreferences() {
+    return {
+        cheatSheet: getPref(KEYS.PREF_CHEAT_SHEET),
+        sound: getPref(KEYS.PREF_SOUND),
+        hints: getPref(KEYS.PREF_HINTS)
+    };
+}
+
+export { KEYS as StorageKeys };
 
 /* --------------------------- LAST LEVEL ---------------------------- */
 

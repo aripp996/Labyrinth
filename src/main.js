@@ -4,14 +4,16 @@
 /* storage) dan memasang event listener tombol-tombol di index.html.       */
 /* ========================================================================= */
 import { qs } from './utils/helper.js';
+import { initModal } from './ui/modal.js';
 import { initLogin } from './auth/login.js';
 import { initRegister } from './auth/register.js';
 import { showScreen, logoutSPA } from './ui/navigation.js';
-import { toggleSettingPage, saveLanguage, loadSavedLanguage } from './ui/setting.js';
+import { toggleSettingPage, initSettingsUI } from './ui/setting.js';
 import { createEditor, getEditorValue, setEditorValue, setEditorLanguage } from './ui/editor.js';
 import { fetchLevels, loadLevel, registerEditorSetValue } from './game/level.js';
 import { executeCode, resetGame, nextLevel, registerEditorGetValue } from './game/movement.js';
-import { initCheatSheet } from './ui/cheatsheet.js';
+import { initCheatSheet, toggleCheatSheetVisibility } from './ui/cheatsheet.js';
+import { getPreferences } from './storage/storage.js';
 import { renderWorldMap } from './ui/world-map.js';
 
 async function bootstrap() {
@@ -39,12 +41,13 @@ async function bootstrap() {
     // lewat fetch(), bukan hardcoded di dalam kode JS.
     await fetchLevels();
 
-    /* --------------------------- CHEAT SHEET ------------------------------ */
+    /* --------------------------- UI --------------------------------------- */
+    initModal();
     initCheatSheet('cheatSheetContainer');
+    toggleCheatSheetVisibility(getPreferences().cheatSheet);
 
     /* --------------------------- MONACO EDITOR ---------------------------- */
-    const savedLanguage = loadSavedLanguage() || 'python';
-    createEditor('codeEditor', '', savedLanguage);
+    createEditor('codeEditor', '', 'python');
     registerEditorGetValue(getEditorValue);
     registerEditorSetValue(setEditorValue);
 
@@ -71,10 +74,7 @@ async function bootstrap() {
     });
 
     /* --------------------------- SETTING PAGE ------------------------------ */
-    qs('btnSaveLanguage').addEventListener('click', () => {
-        saveLanguage((language) => setEditorLanguage(language));
-    });
-    qs('btnSettingBack').addEventListener('click', () => toggleSettingPage(false));
+    initSettingsUI();
 
     /* ----------------------------- GAME SCREEN ----------------------------- */
     qs('btnBackToMap').addEventListener('click', () => {
@@ -90,8 +90,6 @@ async function bootstrap() {
     // nextBtn.onclick dipasang secara dinamis oleh ui/overlay.js (showEndScreen),
     // karena aksinya berubah tergantung sukses/gagal/level terakhir.
 
-    // Terapkan bahasa Monaco Editor sesuai pilihan tersimpan saat halaman dimuat.
-    if (savedLanguage) setEditorLanguage(savedLanguage);
 }
 
 bootstrap();

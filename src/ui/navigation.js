@@ -4,6 +4,7 @@
 /* jadi inti perilaku SPA (Single Page Application) pada project ini.       */
 /* ========================================================================= */
 import { qs } from '../utils/helper.js';
+import { showModal } from './modal.js';
 
 const SCREENS = {
     login: 'screen-login',
@@ -44,15 +45,21 @@ export function showScreen(target) {
 }
 
 /**
- * Logout dengan konfirmasi. Kembali ke layar login jika user konfirmasi.
+ * Logout dengan konfirmasi custom modal.
  * @param {Function} onConfirmed - dijalankan jika user meng-konfirmasi logout.
  */
 export function logoutSPA(onConfirmed) {
-    const confirmLogout = confirm('Apakah Anda yakin ingin keluar?');
-    if (confirmLogout) {
-        onConfirmed();
-        showScreen('login');
-    }
+    showModal({
+        title: 'LOGOUT',
+        message: 'Apakah Anda yakin ingin keluar dari sesi permainan ini?',
+        icon: 'fa-solid fa-person-walking-arrow-right',
+        confirmText: 'KELUAR',
+        cancelText: 'BATAL',
+        onConfirm: () => {
+            onConfirmed();
+            showScreen('login');
+        }
+    });
 }
 
 

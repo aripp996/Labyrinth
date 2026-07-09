@@ -51,25 +51,43 @@ export function createLevelNode(levelData, index, unlockedLevel, onClick) {
 }
 
 function addDecorations(container, isUnlocked, index) {
-    // Add 1 or 2 small visual elements around the node
-    const decorCount = (index % 3) + 1;
-    const icons = ['🌳', '🌲', '🪨', '🍄', '🌼', '🪵', '🚩'];
+    // Add 2 to 4 small visual elements around the node to make it lively but not overcrowded.
+    const decorCount = (index % 3) + 2;
+    const icons = [
+        '🌳', '🌲', '🪨', '🍄', '🌼', '🪵', '🚩', // original
+        '☁️', '🌸', '🚧', '🪧', '🦋', '✨', '🌻', '🌵' // new additions
+    ];
 
     for (let i = 0; i < decorCount; i++) {
         const decor = document.createElement('div');
+
+        // Let's add slight animations based on icon type (e.g. butterflies float)
+        const iconIndex = (index * 7 + i * 5) % icons.length;
+        const iconStr = icons[iconIndex];
+
         decor.className = 'map-decor';
+        if (iconStr === '🦋' || iconStr === '☁️' || iconStr === '✨') {
+            decor.classList.add('map-decor-float');
+        }
 
-        // Random consistent pick based on index
-        const iconIndex = (index * 7 + i * 3) % icons.length;
-        decor.innerText = icons[iconIndex];
+        decor.innerText = iconStr;
 
-        // Randomly scatter around the button (-60px to 60px)
-        const xOffset = ((i % 2 === 0 ? -1 : 1) * (40 + (index % 30)));
-        const yOffset = ((index + i) % 2 === 0 ? -20 : 20);
+        // Randomly scatter around the button, avoiding direct overlap
+        // We push X wider out (-100 to -50 OR 50 to 100)
+        let xOffset = 50 + (index * 13 + i * 29) % 60;
+        if (i % 2 === 0) xOffset = -xOffset;
+
+        // Y offset ranges (-40 to 40)
+        const yOffset = -40 + ((index * 11 + i * 17) % 80);
 
         decor.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
         // Grayscale out if it's locked area
-        decor.style.filter = isUnlocked ? 'none' : 'grayscale(0.8) opacity(0.6)';
+        decor.style.filter = isUnlocked ? 'none' : 'grayscale(0.8) opacity(0.5)';
+
+        // Random slight scale for organic look
+        const scale = 0.8 + ((index + i) % 5) * 0.1;
+        decor.style.transform += ` scale(${scale})`;
+
         container.appendChild(decor);
     }
 }

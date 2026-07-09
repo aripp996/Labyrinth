@@ -20,6 +20,30 @@
 <body>
 
     <!-- ========================================================================= -->
+    <!-- REUSABLE IN-GAME MODAL DIALOG                                             -->
+    <!-- ========================================================================= -->
+    <div id="baseModal"
+        class="hidden fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm transition-opacity duration-300 opacity-0">
+        <div class="panel-casual w-full max-w-sm p-6 transform scale-95 transition-transform duration-300"
+            id="modalContentBox">
+            <div class="flex items-center gap-3 mb-4 text-amber-700">
+                <i id="modalIcon" class="fa-solid fa-circle-info text-2xl"></i>
+                <h2 id="modalTitle" class="text-2xl font-black m-0 mt-3 pt-0">KONFIRMASI</h2>
+            </div>
+
+            <p id="modalMessage" class="text-amber-900 font-bold mb-6 mt-1 leading-relaxed text-sm">
+                Apakah Anda yakin?
+            </p>
+
+            <div class="flex gap-3 mt-2">
+                <button id="modalBtnCancel"
+                    class="btn-casual flex-1 py-3 text-sm bg-slate-200 text-slate-700 border-b-slate-400">BATAL</button>
+                <button id="modalBtnConfirm" class="btn-casual flex-1 py-3 text-sm">YA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
     <!-- ADEGAN 0: LAYAR LOGIN (Ditampilkan paling pertama)                        -->
     <!-- ========================================================================= -->
     <div id="screen-login" class="screen-container active-screen">
@@ -188,26 +212,66 @@
 
 
                 <!-- Halaman Pengaturan -->
-                <div id="settingPage" class="hidden">
-                    <h1 class="text-3xl text-center font-black text-amber-700 mb-8">PENGATURAN</h1>
-                    <p class="font-bold mb-4 text-amber-900">Bahasa Koding</p>
-                    <div class="space-y-3">
-                        <label class="language-card flex items-center">
-                            <input type="radio" name="language" value="python" checked class="mr-3"> Python
-                        </label>
-                        <label class="language-card flex items-center">
-                            <input type="radio" name="language" value="javascript" class="mr-3"> JavaScript
-                        </label>
-                        <label class="language-card flex items-center">
-                            <input type="radio" name="language" value="java" class="mr-3"> Java
-                        </label>
-                        <label class="language-card flex items-center">
-                            <input type="radio" name="language" value="cpp" class="mr-3"> C++
-                        </label>
+                <div id="settingPage" class="hidden h-full flex flex-col">
+                    <h1 class="text-3xl text-center font-black text-amber-700 mb-6">PENGATURAN</h1>
+
+                    <div class="flex-1 overflow-y-auto pr-2 space-y-6">
+                        <!-- Gameplay -->
+                        <div class="setting-group">
+                            <h2 class="text-xl font-bold text-amber-900 mb-3 border-b-2 border-amber-200 pb-1">Gameplay
+                            </h2>
+
+                            <label class="setting-card">
+                                <div>
+                                    <span class="font-bold text-slate-700 block mt-1">Show Cheat Sheet</span>
+                                    <span class="text-sm text-slate-500 mt-1 block">Tampilkan panel contekan sintaks di
+                                        sebelah kanan</span>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="toggleCheatSheet" class="sr-only">
+                                    <div class="toggle-bg">
+                                        <div class="toggle-dot"></div>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="setting-card">
+                                <div>
+                                    <span class="font-bold text-slate-700 block mt-1">Show Hints</span>
+                                    <span class="text-sm text-slate-500 mt-1 block">Tampilkan petunjuk edukasi selama
+                                        bermain</span>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="toggleHints" class="sr-only">
+                                    <div class="toggle-bg">
+                                        <div class="toggle-dot"></div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Audio -->
+                        <div class="setting-group">
+                            <h2 class="text-xl font-bold text-amber-900 mb-3 border-b-2 border-amber-200 pb-1">Audio
+                            </h2>
+                            <label class="setting-card">
+                                <div>
+                                    <span class="font-bold text-slate-700 block mt-1">Sound Effects</span>
+                                    <span class="text-sm text-slate-500 mt-1 block">Suara langkah, tabrakan, dan
+                                        koin</span>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="toggleSound" class="sr-only">
+                                    <div class="toggle-bg">
+                                        <div class="toggle-dot"></div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
                     </div>
-                    <div class="flex gap-4 mt-8">
-                        <button id="btnSaveLanguage" class="btn-casual flex-1 py-3 text-lg">SIMPAN</button>
-                        <button id="btnSettingBack" class="btn-casual flex-1 py-3 text-lg">KEMBALI</button>
+
+                    <div class="flex gap-4 mt-6 pt-4 border-t-2 border-amber-100">
+                        <button id="btnSettingBack" class="btn-casual w-full py-3 text-lg">KEMBALI</button>
                     </div>
                 </div>
             </div>

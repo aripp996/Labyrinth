@@ -3,7 +3,8 @@
 /* Halaman Pengaturan: pemilihan bahasa koding yang dipakai di editor.      */
 /* ========================================================================= */
 import { qs } from '../utils/helper.js';
-import { getLanguage, setLanguage } from '../storage/storage.js';
+import { getPreferences, setPref, StorageKeys } from '../storage/storage.js';
+import { toggleCheatSheetVisibility } from './cheatsheet.js';
 
 /**
  * Toggle antara Menu Utama <-> Halaman Pengaturan.
@@ -13,6 +14,7 @@ export function toggleSettingPage(showSetting) {
     if (showSetting) {
         qs('menuPage').classList.add('hidden');
         qs('settingPage').classList.remove('hidden');
+        loadSettingsToUI();
     } else {
         qs('settingPage').classList.add('hidden');
         qs('menuPage').classList.remove('hidden');
@@ -20,24 +22,43 @@ export function toggleSettingPage(showSetting) {
 }
 
 /**
- * Menyimpan bahasa koding yang dipilih user ke storage.
- * @param {Function} [onSaved] - callback opsional setelah bahasa disimpan
- *   (misalnya untuk mengganti bahasa syntax highlighting di Monaco Editor).
+ * Menerapkan nilai preference ke toggle switch HTML saat halaman dibuka
  */
-export function saveLanguage(onSaved) {
-    const language = document.querySelector('input[name="language"]:checked').value;
-    setLanguage(language);
-    alert('Bahasa berhasil disimpan.');
-    toggleSettingPage(false);
-    if (onSaved) onSaved(language);
+function loadSettingsToUI() {
+    const prefs = getPreferences();
+    if (qs('toggleCheatSheet')) qs('toggleCheatSheet').checked = prefs.cheatSheet;
+    if (qs('toggleSound')) qs('toggleSound').checked = prefs.sound;
+    if (qs('toggleHints')) qs('toggleHints').checked = prefs.hints;
 }
 
-/** Menerapkan bahasa tersimpan ke radio button saat halaman dimuat. */
-export function loadSavedLanguage() {
-    const saved = getLanguage();
-    if (saved) {
-        const radio = document.querySelector(`input[value="${saved}"]`);
-        if (radio) radio.checked = true;
+/**
+ * Inisialisasi event listener untuk setiap toggle switch
+ */
+export function initSettingsUI() {
+    const attachToggle = (id, storageKey) => {
+        const el = qs(id);
+        if (el) {
+            el.addEventListener('change', (e) => {
+                setPref(storageKey, e.target.checked);
+            });
+        }
+    };
+
+    attachToggle('toggleCheatSheet', StorageKeys.PREF_CHEAT_SHEET);
+    attachToggle('toggleSound', StorageKeys.PREF_SOUND);
+    attachToggle('toggleHints', StorageKeys.PREF_HINTS);
+
+    // Khusus untuk Cheat Sheet, langsung ubah visibilitas UI secara real-time
+    const cheatToggle = qs('toggleCheatSheet');
+    if (cheatToggle) {
+        cheatToggle.addEventListener('change', (e) => {
+            setPref(StorageKeys.PREF_CHEAT_SHEET, e.target.checked);
+            toggleCheatSheetVisibility(e.target.checked);
+        });
     }
-    return saved;
+
+    const btnSettingBack = qs('btnSettingBack');
+    if (btnSettingBack) {
+        btnSettingBack.addEventListener('click', () => toggleSettingPage(false));
+    }
 }

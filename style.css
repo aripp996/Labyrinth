@@ -1644,6 +1644,89 @@ textarea {
     filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.2));
 }
 
+.map-decor-float {
+    animation: gentle-float 4s ease-in-out infinite;
+}
+
+@keyframes gentle-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* ========================================================================= */
+/* SETTINGS UI COMPONENT                                                     */
+/* ========================================================================= */
+
+.setting-card {
+    background-color: #fef3c7;
+    /* amber-50 */
+    border: 2px solid #fcd34d;
+    /* amber-300 */
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02), 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.setting-card:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02), 0 6px 12px -2px rgba(0, 0, 0, 0.08);
+}
+
+.toggle-switch {
+    display: flex;
+    align-items: center;
+}
+
+.toggle-bg {
+    width: 3.5rem;
+    /* 14 x 4 */
+    height: 2rem;
+    /* 8 x 4 */
+    background-color: #e2e8f0;
+    /* slate-200 / beige */
+    border-radius: 9999px;
+    position: relative;
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.toggle-dot {
+    position: absolute;
+    top: 4px;
+    /* 1 * 4 */
+    left: 4px;
+    width: 1.5rem;
+    /* 6 * 4 */
+    height: 1.5rem;
+    background-color: white;
+    border-radius: 9999px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input:checked+.toggle-bg {
+    background-color: #22c55e;
+    /* Labyrinth Primary Green */
+}
+
+input:checked+.toggle-bg .toggle-dot {
+    transform: translateX(1.5rem);
+    /* Move 6 * 4px */
+}
+
 @keyframes rotate {
     from {
         transform: rotate(0deg);
