@@ -11,6 +11,7 @@ import { toggleSettingPage, saveLanguage, loadSavedLanguage } from './ui/setting
 import { createEditor, getEditorValue, setEditorValue, setEditorLanguage } from './ui/editor.js';
 import { fetchLevels, loadLevel, renderLevelList, registerEditorSetValue } from './game/level.js';
 import { executeCode, resetGame, nextLevel, registerEditorGetValue } from './game/movement.js';
+import { initCheatSheet } from './ui/cheatsheet.js';
 
 async function bootstrap() {
     /* ---------------------- AUTH: LOGIN & REGISTER ---------------------- */
@@ -36,6 +37,9 @@ async function bootstrap() {
     // Level dimuat dari file JSON terpisah (levels/level1.json ... level5.json)
     // lewat fetch(), bukan hardcoded di dalam kode JS.
     await fetchLevels();
+
+    /* --------------------------- CHEAT SHEET ------------------------------ */
+    initCheatSheet('cheatSheetContainer');
 
     /* --------------------------- MONACO EDITOR ---------------------------- */
     const savedLanguage = loadSavedLanguage() || 'python';
