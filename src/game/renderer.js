@@ -29,7 +29,7 @@ export function updateScore(collected, total) {
  * @param {number} totalLevels
  */
 export function updateLevelBadge(levelNumber, totalLevels) {
-    qs('levelBadge').innerText = `LEVEL ${levelNumber} / ${totalLevels}`;
+    qs('levelBadge').innerText = `LEVEL ${levelNumber}`;
 }
 
 /**

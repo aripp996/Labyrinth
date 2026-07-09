@@ -6,12 +6,13 @@
 import { qs } from './utils/helper.js';
 import { initLogin } from './auth/login.js';
 import { initRegister } from './auth/register.js';
-import { showScreen, logoutSPA, toggleLevelPage } from './ui/navigation.js';
+import { showScreen, logoutSPA } from './ui/navigation.js';
 import { toggleSettingPage, saveLanguage, loadSavedLanguage } from './ui/setting.js';
 import { createEditor, getEditorValue, setEditorValue, setEditorLanguage } from './ui/editor.js';
-import { fetchLevels, loadLevel, renderLevelList, registerEditorSetValue } from './game/level.js';
+import { fetchLevels, loadLevel, registerEditorSetValue } from './game/level.js';
 import { executeCode, resetGame, nextLevel, registerEditorGetValue } from './game/movement.js';
 import { initCheatSheet } from './ui/cheatsheet.js';
+import { renderWorldMap } from './ui/world-map.js';
 
 async function bootstrap() {
     /* ---------------------- AUTH: LOGIN & REGISTER ---------------------- */
@@ -49,14 +50,8 @@ async function bootstrap() {
 
     /* ----------------------------- MAIN MENU ------------------------------ */
     qs('btnStart').addEventListener('click', () => {
-        showScreen('game');
-        loadLevel(0);
-    });
-
-    qs('btnShowLevel').addEventListener('click', () => {
-        toggleLevelPage(true);
-        renderLevelList((index) => {
-            toggleLevelPage(false);
+        showScreen('world-map');
+        renderWorldMap((index) => {
             showScreen('game');
             loadLevel(index);
         });
@@ -66,13 +61,14 @@ async function bootstrap() {
 
     qs('btnLogout').addEventListener('click', () => {
         logoutSPA(() => {
-            // Tidak ada state game yang perlu dibersihkan; layar login akan
-            // ditampilkan ulang oleh goToLoginScreen() di dalam logoutSPA().
+            // Nothing to clean up
         });
     });
 
-    /* ---------------------------- LEVEL PAGE ------------------------------ */
-    qs('btnLevelBack').addEventListener('click', () => toggleLevelPage(false));
+    /* ---------------------------- WORLD MAP ------------------------------- */
+    qs('btnMapBack').addEventListener('click', () => {
+        showScreen('menu');
+    });
 
     /* --------------------------- SETTING PAGE ------------------------------ */
     qs('btnSaveLanguage').addEventListener('click', () => {
@@ -81,7 +77,13 @@ async function bootstrap() {
     qs('btnSettingBack').addEventListener('click', () => toggleSettingPage(false));
 
     /* ----------------------------- GAME SCREEN ----------------------------- */
-    qs('btnBackToMenu').addEventListener('click', () => showScreen('menu'));
+    qs('btnBackToMap').addEventListener('click', () => {
+        showScreen('world-map');
+        renderWorldMap((index) => {
+            showScreen('game');
+            loadLevel(index);
+        });
+    });
     qs('runBtn').addEventListener('click', executeCode);
     qs('resetBtnTop').addEventListener('click', resetGame);
     qs('btnOverlayReset').addEventListener('click', resetGame);

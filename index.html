@@ -175,9 +175,6 @@
                         <i class="fa-solid fa-play mr-2"></i> START
                     </button>
 
-                    <button id="btnShowLevel" class="btn-casual w-full py-4 text-xl mb-5">
-                        <i class="fa-solid fa-layer-group mr-2"></i> LEVEL
-                    </button>
 
                     <button id="btnShowSetting" class="btn-casual w-full py-4 text-xl mb-5">
                         <i class="fa-solid fa-gear mr-2"></i> PENGATURAN
@@ -188,20 +185,7 @@
                     </button>
                 </div>
 
-                <!-- Halaman Level -->
-                <div id="levelPage" class="hidden">
-                    <h1 class="text-3xl text-center font-black text-amber-700 mb-8">
-                        PILIH LEVEL
-                    </h1>
 
-                    <div id="levelList" class="space-y-3"></div>
-
-                    <div class="flex gap-4 mt-8">
-                        <button id="btnLevelBack" class="btn-casual flex-1 py-3 text-lg">
-                            KEMBALI
-                        </button>
-                    </div>
-                </div>
 
                 <!-- Halaman Pengaturan -->
                 <div id="settingPage" class="hidden">
@@ -229,7 +213,21 @@
             </div>
         </div>
     </div>
+    </div>
 
+    <!-- ========================================================================= -->
+    <!-- WORLD MAP SCREEN                                                          -->
+    <!-- ========================================================================= -->
+
+    <div id="screen-world-map"
+        class="screen-container hidden relative overflow-y-auto overflow-x-hidden bg-gradient-to-b from-green-300 to-green-600">
+        <!-- Komponen World Map -->
+        <div id="worldMapContent" class="world-map-content relative w-full h-full max-w-2xl mx-auto"></div>
+
+        <button id="btnMapBack" class="absolute top-6 left-6 z-50 btn-casual px-6 py-2">
+            <i class="fa-solid fa-arrow-left mr-2"></i> KEMBALI
+        </button>
+    </div>
 
     <!-- ========================================================================= -->
     <!-- ADEGAN 2: GAME AREA (Disembunyikan pertama kali)                          -->
@@ -238,13 +236,13 @@
 
         <!-- Header Game -->
         <header class="game-header flex justify-between items-center z-10 w-full max-w-6xl mx-auto">
-            <button id="btnBackToMenu"
+            <button id="btnBackToMap"
                 class="icon-btn-round bg-amber-400 border-4 border-white rounded-full w-14 h-14 flex items-center justify-center text-white text-2xl shadow-[0_6px_0_#b45309] active:translate-y-[6px] active:shadow-none transition-all">
                 <i class="fa-solid fa-arrow-left"></i>
             </button>
 
             <div id="levelBadge" class="badge-casual px-8 py-2 text-white font-black text-2xl -mt-2">
-                LEVEL 1 / 5
+                LEVEL 1
             </div>
 
             <div class="bg-white border-4 border-slate-200 rounded-full px-6 py-2 flex items-center gap-2 shadow-md">

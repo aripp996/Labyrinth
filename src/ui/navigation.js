@@ -9,6 +9,7 @@ const SCREENS = {
     login: 'screen-login',
     register: 'screen-register',
     menu: 'screen-menu',
+    'world-map': 'screen-world-map',
     game: 'screen-game'
 };
 
@@ -54,18 +55,4 @@ export function logoutSPA(onConfirmed) {
     }
 }
 
-/**
- * Toggle antara Menu Utama <-> Halaman Level.
- * @param {boolean} showLevel
- */
-export function toggleLevelPage(showLevel) {
-    if (showLevel) {
-        qs('menuPage').classList.add('hidden');
-        qs('settingPage').classList.add('hidden');
-        qs('levelPage').classList.remove('hidden');
-    } else {
-        qs('levelPage').classList.add('hidden');
-        qs('menuPage').classList.remove('hidden');
-    }
-}
 

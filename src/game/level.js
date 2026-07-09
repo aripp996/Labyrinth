@@ -28,7 +28,18 @@ let unlockedLevel = 0;
 /** Mengambil seluruh file level.json lewat fetch dan menyimpannya di memori. */
 export async function fetchLevels() {
     const responses = await Promise.all(LEVEL_FILES.map((path) => fetch(path)));
-    levels = await Promise.all(responses.map((res) => res.json()));
+    const fetchedLevels = await Promise.all(responses.map((res) => res.json()));
+
+    // Dynamically scale mapping to 20 levels (using Level 5 as the template for 6-20)
+    levels = [...fetchedLevels];
+    const templateLevel = levels[levels.length - 1];
+
+    for (let i = levels.length; i < 20; i++) {
+        const generatedLevel = JSON.parse(JSON.stringify(templateLevel));
+        generatedLevel.level = i + 1;
+        levels.push(generatedLevel);
+    }
+
     unlockedLevel = getUnlockedLevel();
     return levels;
 }
