@@ -1,0 +1,14 @@
+{
+    "level": 5,
+    "map": [
+        [2, 0, 1, 0, 2],
+        [0, 0, 0, 0, 0],
+        [0, 1, 0, 1, 0],
+        [0, 0, 0, 0, 0],
+        [2, 0, 1, 0, 2]
+    ],
+    "robotStart": { "x": 2, "y": 1 },
+    "totalCoins": 4,
+    "optimalMoves": 23,
+    "starterCode": "# LEVEL FINAL: Kumpulkan 4 Bintang!\n# Kamu mulai di tengah. Butuh strategi terbaik!\n\n"
+}

@@ -1,0 +1,927 @@
+/* ========================================================================= */
+/* BASE STYLES & LAYOUT                                                      */
+/* ========================================================================= */
+html {
+    /* Skala global UI ke ~87% — mayoritas ukuran Tailwind (padding, gap,
+       text-xl, w-14, max-w-6xl, dsb) berbasis rem, jadi cukup kecilkan
+       root font-size di sini untuk mengecilkan hampir seluruh UI sekaligus,
+       tanpa perlu mengubah satu-satu class di HTML. */
+    font-size: 87%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito', sans-serif;
+    background:
+        radial-gradient(circle at 20% 12%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 34%),
+        radial-gradient(circle at 80% 18%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 28%),
+        linear-gradient(180deg, #8ad8fb 0%, #60caf4 38%, #4ec7e6 54%, #67d38d 76%, #28c75b 100%);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.16), transparent 22%),
+        radial-gradient(circle at 82% 22%, rgba(255, 255, 255, 0.12), transparent 20%),
+        radial-gradient(circle at 50% 92%, rgba(255, 255, 255, 0.08), transparent 28%);
+    opacity: 0.9;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 36%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 40%);
+    opacity: 0.65;
+}
+
+/* Mengatur container agar layarnya saling menggantikan (SPA Behavior) */
+.screen-container {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+    /* Default tersembunyi */
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+    /* Jaga-jaga: kalau konten lebih tinggi dari viewport (layar kecil / zoom), screen ini bisa discroll sendiri alih-alih terpotong tanpa cara melihatnya. */
+    overflow-x: hidden;
+    /* PENTING: tanpa ini, overflow-y:auto membuat browser otomatis mengubah overflow-x jadi 'auto' juga (aturan CSS: salah satu sumbu non-visible memaksa sumbu lain jadi auto), sehingga scrollbar horizontal muncul tiba-tiba saat elemen dekorasi (awan dsb.) sedikit melebihi lebar layar. */
+}
+
+.screen-container.active-screen {
+    display: flex;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.screen-container {
+    transition: opacity 180ms ease, transform 220ms ease;
+}
+
+/* ========================================================================= */
+/* ELEMEN UI CASUAL GLOBAL (Berlaku untuk Login, Menu, & Game)                 */
+/* ========================================================================= */
+.panel-casual {
+    background-color: #fde68a;
+    border: 7px solid #ffffff;
+    border-radius: 32px;
+    box-shadow: 0 8px 0 rgba(217, 119, 6, 0.16), 0 16px 24px rgba(0, 0, 0, 0.08);
+}
+
+.panel-inner {
+    background-color: #fef3c7;
+    border: 4px solid #f59e0b;
+    border-radius: 22px;
+}
+
+.btn-casual {
+    background-color: #84cc16;
+    border: 4px solid #ffffff;
+    border-radius: 9999px;
+    color: white;
+    font-weight: 900;
+    text-transform: uppercase;
+    box-shadow: 0 5px 0 #4d7c0f, 0 10px 16px rgba(0, 0, 0, 0.14);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    cursor: pointer;
+}
+
+.btn-casual:hover {
+    transform: translateY(-1px) scale(1.01);
+    filter: brightness(1.02);
+}
+
+.btn-casual:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #4d7c0f, 0 6px 8px rgba(0, 0, 0, 0.14);
+}
+
+.btn-casual:disabled {
+    opacity: 0.75;
+    filter: grayscale(15%);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.badge-casual {
+    background-color: #84cc16;
+    border: 4px solid #ffffff;
+    border-radius: 9999px;
+    box-shadow: 0 4px 0 #4d7c0f, 0 10px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ========================================================================= */
+/* KHUSUS HALAMAN LOGIN (Dekorasi & Form)                                    */
+/* ========================================================================= */
+.title {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.title h1 {
+    color: white;
+    font-size: 54px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-shadow: 2px 2px 0 #0f766e, 0 8px 18px rgba(15, 118, 110, 0.16);
+    animation: titleGlow 2s infinite;
+}
+
+.title p {
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+@keyframes titleGlow {
+    50% {
+        text-shadow: 0 0 15px white, 0 0 30px yellow, 4px 4px 0 #0f766e;
+    }
+}
+
+.login-box {
+    width: 380px;
+    background: #fde68a;
+    border: 6px solid white;
+    border-radius: 30px;
+    padding: 34px 34px 40px;
+    box-shadow: 0 8px 0 rgba(217, 119, 6, .18), 0 18px 26px rgba(0, 0, 0, .12);
+    animation: panelShow .7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.login-box h2 {
+    text-align: center;
+    color: #854d0e;
+    font-size: 28px;
+    margin-bottom: 22px;
+    font-weight: 900;
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    background: #fff7d6;
+    border: 3px solid #f59e0b;
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 16px;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.input-box:hover,
+.input-box:focus-within {
+    transform: translateY(-1px);
+    border-color: #d97706;
+    box-shadow: 0 10px 16px rgba(0, 0, 0, 0.08);
+}
+
+.input-box i {
+    color: #ca8a04;
+    font-size: 18px;
+    margin-right: 12px;
+}
+
+.input-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #78350f;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.input-box input::placeholder {
+    color: #b45309;
+}
+
+#togglePassword {
+    cursor: pointer;
+    transition: .3s;
+}
+
+#togglePassword:hover {
+    transform: scale(1.08);
+}
+
+#error {
+    margin-top: 18px;
+    text-align: center;
+    color: #dc2626;
+    font-size: 17px;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+#registerError {
+    margin-top: 18px;
+    text-align: center;
+    color: #dc2626;
+    font-size: 17px;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+/* Animasi Background Lingkungan Alam Halaman Login */
+.cloud {
+    position: absolute;
+    width: 180px;
+    height: 60px;
+    background: white;
+    border-radius: 50px;
+    opacity: .9;
+}
+
+.cloud::before {
+    content: "";
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    background: white;
+    border-radius: 50%;
+    top: -30px;
+    left: 25px;
+}
+
+.cloud::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    background: white;
+    border-radius: 50%;
+    top: -40px;
+    right: 25px;
+}
+
+.cloud1 {
+    top: 80px;
+    animation: cloudMove 35s linear infinite;
+}
+
+.cloud2 {
+    top: 180px;
+    animation: cloudMove 45s linear infinite;
+}
+
+.cloud3 {
+    top: 280px;
+    animation: cloudMove 55s linear infinite;
+}
+
+@keyframes cloudMove {
+    from {
+        left: -250px;
+    }
+
+    to {
+        left: 120%;
+    }
+}
+
+.sun {
+    position: absolute;
+    top: 40px;
+    right: 60px;
+    font-size: 56px;
+    animation: rotateSun 12s linear infinite;
+}
+
+@keyframes rotateSun {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.star {
+    position: absolute;
+    font-size: 28px;
+    animation: blink 2s infinite;
+}
+
+.star1 {
+    top: 100px;
+    left: 120px;
+}
+
+.star2 {
+    top: 220px;
+    right: 250px;
+}
+
+.star3 {
+    top: 320px;
+    left: 280px;
+}
+
+@keyframes blink {
+    50% {
+        opacity: .3;
+        transform: scale(.7);
+    }
+}
+
+.ghost {
+    position: absolute;
+    left: 100px;
+    bottom: 170px;
+    font-size: 70px;
+    animation: floatGhost 2s ease-in-out infinite;
+    z-index: 2;
+}
+
+@keyframes floatGhost {
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+.tree {
+    position: absolute;
+    bottom: 100px;
+    font-size: 70px;
+    z-index: 2;
+    animation: treeMove 3s ease-in-out infinite;
+}
+
+.tree-left {
+    left: 40px;
+}
+
+.tree-right {
+    right: 40px;
+}
+
+@keyframes treeMove {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+.flower {
+    position: absolute;
+    bottom: 40px;
+    font-size: 35px;
+    z-index: 3;
+    animation: flowerMove 2s ease-in-out infinite;
+}
+
+.flower1 {
+    left: 180px;
+}
+
+.flower2 {
+    left: 260px;
+}
+
+.flower3 {
+    right: 180px;
+}
+
+@keyframes flowerMove {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.gate {
+    position: absolute;
+    bottom: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 70px;
+    z-index: 1;
+    animation: gateGlow 2s infinite;
+}
+
+@keyframes gateGlow {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 0px gold);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 12px gold);
+    }
+}
+
+.grass-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: #22c55e;
+    z-index: 0;
+}
+
+@keyframes panelShow {
+    from {
+        opacity: 0;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* screen-game pakai flex-col, jadi justify-content mengatur sumbu VERTIKAL.
+   Di-override ke flex-start (bukan center bawaan .screen-container) supaya
+   kalau kontennya lebih tinggi dari viewport, ia mengalir & discroll normal
+   dari atas, bukan ter-center lalu terpotong di kedua ujung tanpa cara
+   melihat bagian yang terpotong. */
+#screen-game.active-screen {
+    justify-content: flex-start;
+}
+
+/* ========================================================================= */
+/* KHUSUS MENU SETTING                                                       */
+/* ========================================================================= */
+.language-card {
+    background: white;
+    border: 3px solid #f59e0b;
+    border-radius: 14px;
+    padding: 12px;
+    cursor: pointer;
+    color: #78350f;
+    font-weight: 700;
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, background-color .16s ease;
+}
+
+.language-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 16px rgba(0, 0, 0, 0.08);
+    border-color: #d97706;
+}
+
+/* ========================================================================= */
+/* POLISH — TOMBOL IKON BULAT (Back, Reset) & HEADER GAME RESPONSIVE        */
+/* ========================================================================= */
+.icon-btn-round {
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.icon-btn-round:hover {
+    transform: translateY(-1px) scale(1.03);
+    filter: brightness(1.02);
+}
+
+.icon-btn-round:active {
+    transform: translateY(2px);
+    box-shadow: none !important;
+}
+
+.game-header {
+    flex-wrap: wrap;
+    row-gap: 14px;
+    column-gap: 14px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.36);
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    border-radius: 28px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    backdrop-filter: none;
+}
+
+@media (max-width: 640px) {
+    .game-header {
+        justify-content: center;
+    }
+}
+
+/* ========================================================================= */
+/* KHUSUS EDITOR KODE & GAME BOARD                                           */
+/* ========================================================================= */
+
+textarea {
+    background-color: transparent;
+    color: #78350f;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 1.1rem;
+    resize: none;
+    outline: none;
+}
+
+/* ========================================================================= */
+/* MONACO EDITOR CONTAINER (v2.0 - menggantikan textarea polos)             */
+/* ========================================================================= */
+#codeEditor {
+    min-height: 220px;
+}
+
+#codeEditor .monaco-editor,
+#codeEditor .monaco-editor .overflow-guard {
+    border-radius: 18px;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 4px;
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 1/1;
+    background-color: #8b5cf6;
+    padding: 10px;
+    border-radius: 20px;
+    border: 6px solid #ffffff;
+    box-shadow: 0 6px 0 rgba(139, 92, 246, 0.32), 0 14px 20px rgba(0, 0, 0, 0.08);
+}
+
+.cell {
+    background-color: #a3e635;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wall {
+    background-color: #fb923c;
+    box-shadow: inset 0 -6px 0 #ea580c;
+}
+
+.wall::after {
+    content: '\f1bb';
+    font-family: 'FontAwesome';
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.5rem;
+}
+
+.coin::after {
+    content: '\f005';
+    font-family: 'FontAwesome';
+    color: #fbbf24;
+    font-size: 2rem;
+    -webkit-text-stroke: 2px #b45309;
+    animation: float 2s ease-in-out infinite;
+}
+
+.robot::before {
+    content: '\f6e2';
+    font-family: 'FontAwesome';
+    color: #ef4444;
+    font-size: 2.2rem;
+    position: absolute;
+    z-index: 10;
+    -webkit-text-stroke: 2px white;
+    animation: bounce 0.5s infinite alternate;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes bounce {
+    from {
+        transform: scale(1) translateY(0);
+    }
+
+    to {
+        transform: scale(1.1) translateY(-4px);
+    }
+}
+
+/* ========================================================================= */
+/* LOG KONSOL                                                                */
+/* ========================================================================= */
+.log-item {
+    background: white;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 4px 8px;
+    margin-bottom: 4px;
+    color: #475569;
+    white-space: pre-line;
+}
+
+.log-item {
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.log-active {
+    border-color: #3b82f6;
+    color: #1d4ed8;
+    font-weight: 800;
+}
+
+.log-error {
+    border-color: #ef4444;
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.log-success {
+    border-color: #22c55e;
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* ========================================================================= */
+/* SUCCESS OVERLAY - VERSION 2 LAYOUT (Mission Rating Spacing Pass)         */
+/* ========================================================================= */
+
+/* --- Overlay: lepas dari batas panel kanan, jadi modal full-viewport.
+   Sebelumnya overlay terkunci di dalam panel SIMULASI (w-1/2 layar) karena
+   posisinya "absolute" relatif terhadap section panel. Diubah ke "fixed"
+   supaya relatif terhadap seluruh viewport browser, sehingga popup bisa
+   benar-benar melebar dan terpusat di tengah halaman, bukan cuma di
+   setengah layar kanan. Aman karena tidak ada ancestor (panel-casual,
+   section, screen-container) yang memiliki transform/perspective, dan
+   showOverlay()/hideOverlay() di script.js hanya toggle class
+   "hidden"/"flex", tidak pernah menyentuh "absolute", jadi tidak ada
+   logic JS yang perlu diubah. */
+#statusOverlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 999;
+}
+
+/* --- Popup container: lebar penuh, lega, tidak lagi terjebak panel --- */
+.status-card-v2 {
+    width: 460px;
+    max-width: 90vw;
+    padding: 30px 36px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+/* --- Icon & Title: pakai ID selector, BUKAN class.
+   Alasan: showEndScreen() di script.js menulis ulang seluruh
+   `className` icon dan title (title.className = "...", icon.className = "...")
+   setiap kali overlay sukses/gagal ditampilkan. Kalau spacing ditaruh
+   lewat class custom, class itu otomatis terhapus tiap kali JS jalan.
+   ID selector tidak mungkin hilang karena ID tidak pernah disentuh JS,
+   sehingga spacing ini selalu konsisten tampil. !important dipakai karena
+   Tailwind utility (mb-2/mb-4) yang ditulis ulang JS punya specificity
+   yang sama dengan class biasa, jadi tanpa !important hasilnya tidak
+   reliable (bergantung urutan stylesheet). */
+#statusIcon {
+    margin-bottom: 18px !important;
+}
+
+#statusText {
+    margin-bottom: 10px !important;
+    text-align: center !important;
+}
+
+/* --- Description --- */
+.status-desc-v2 {
+    margin-bottom: 26px;
+    line-height: 1.5;
+    padding: 0 8px;
+}
+
+/* --- Mission Rating block wrapper: separator dari deskripsi di atasnya --- */
+.rating-block-v2 {
+    margin-bottom: 26px;
+    padding-top: 22px;
+    border-top: 2px dashed rgba(245, 158, 11, 0.28);
+}
+
+/* --- Mission Rating card: padding lebih lega, hierarki lebih jelas --- */
+.rating-card-v2 {
+    padding: 22px 28px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.rating-stars-v2 {
+    font-size: 2.1rem;
+    margin-bottom: 8px;
+    letter-spacing: 4px;
+}
+
+.rating-label-v2 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.rating-desc-v2 {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 20px;
+    padding: 0 6px;
+    max-width: 380px;
+}
+
+/* --- Statistics: baris terpisah, jarak jelas antara Commands & Optimal --- */
+.stats-grid-v2 {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    padding-top: 14px;
+    border-top: 2px solid rgba(245, 158, 11, 0.3);
+}
+
+.stat-row-v2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    font-size: 0.95rem;
+    padding: 0 4px;
+}
+
+.stat-label-v2 {
+    color: #92400e;
+    opacity: 0.85;
+}
+
+.stat-value-v2 {
+    font-size: 1.05rem;
+    color: #78350f;
+    background: rgba(245, 158, 11, 0.12);
+    padding: 2px 14px;
+    border-radius: 9999px;
+    min-width: 36px;
+    text-align: center;
+}
+
+/* --- Buttons: jarak lebih jauh dari statistik di atasnya --- */
+.buttons-row-v2 {
+    margin-top: 30px;
+}
+
+#levelBadge {
+    position: relative;
+    padding-top: 0.75rem;
+}
+
+/* #levelBadge::before {
+    content: 'CURRENT LEVEL';
+    position: absolute;
+    top: 0rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: rgba(120, 53, 15, 0.72);
+    white-space: nowrap;
+} */
+
+#scoreText {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.05;
+    padding-top: 0.9rem;
+}
+
+#scoreText::before {
+    content: 'STARS';
+    position: absolute;
+    top: 0.1rem;
+    left: 0;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: rgba(100, 116, 139, 0.9);
+    white-space: nowrap;
+}
+
+/* ========================================================================= */
+/* RESPONSIVE — SUCCESS OVERLAY V2                                          */
+/* ========================================================================= */
+@media (max-width: 768px) {
+    .status-card-v2 {
+        width: 90vw;
+        padding: 30px 26px;
+    }
+
+    .rating-card-v2 {
+        padding: 18px 18px;
+    }
+
+    .rating-desc-v2 {
+        max-width: 100%;
+        font-size: 0.88rem;
+    }
+
+    #statusText {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .status-card-v2 {
+        width: 94vw;
+        padding: 24px 18px;
+    }
+
+    .stat-row-v2 {
+        font-size: 0.85rem;
+    }
+
+    .stat-value-v2 {
+        font-size: 0.95rem;
+        padding: 2px 10px;
+    }
+
+    .rating-stars-v2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Responsive Login */
+@media(max-width: 768px) {
+    .login-box {
+        width: 90%;
+        padding: 26px;
+    }
+
+    .title h1 {
+        font-size: 40px;
+    }
+
+    .tree,
+    .gate,
+    .ghost {
+        font-size: 50px;
+    }
+
+    .sun {
+        font-size: 40px;
+    }
+
+    .flower,
+    .star {
+        display: none;
+    }
+}
+
+/* ========================================================= */
+/* LOGIN & REGISTER LINK */
+/* ========================================================= */
+
+.switch-form {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #854d0e;
+}
+
+.switch-form a {
+    color: #65a30d;
+    font-weight: 900;
+    text-decoration: none;
+    margin-left: 4px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.switch-form a:hover {
+    color: #4d7c0f;
+    text-decoration: underline;
+}

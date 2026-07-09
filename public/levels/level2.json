@@ -1,0 +1,14 @@
+{
+    "level": 2,
+    "map": [
+        [0, 0, 0, 0, 2],
+        [0, 1, 0, 1, 0],
+        [0, 0, 0, 0, 0],
+        [1, 0, 1, 0, 1],
+        [2, 0, 0, 0, 0]
+    ],
+    "robotStart": { "x": 0, "y": 0 },
+    "totalCoins": 2,
+    "optimalMoves": 14,
+    "starterCode": "# Level 2: Kumpulkan 2 Bintang\n# Jalur lebih berliku, perhatikan dinding!\n\n"
+}

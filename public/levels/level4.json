@@ -1,0 +1,14 @@
+{
+    "level": 4,
+    "map": [
+        [0, 1, 2, 1, 0],
+        [0, 0, 0, 0, 0],
+        [1, 0, 1, 0, 1],
+        [0, 0, 0, 0, 0],
+        [0, 1, 2, 0, 2]
+    ],
+    "robotStart": { "x": 0, "y": 0 },
+    "totalCoins": 3,
+    "optimalMoves": 15,
+    "starterCode": "# Level 4: Kumpulkan 3 Bintang\n# Rintangan semakin kompleks, hati-hati!\n\n"
+}

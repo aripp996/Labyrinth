@@ -1,0 +1,14 @@
+{
+    "level": 3,
+    "map": [
+        [0, 0, 0, 0, 0],
+        [0, 1, 0, 1, 0],
+        [2, 0, 0, 0, 2],
+        [0, 1, 0, 1, 0],
+        [0, 0, 2, 0, 0]
+    ],
+    "robotStart": { "x": 2, "y": 0 },
+    "totalCoins": 3,
+    "optimalMoves": 19,
+    "starterCode": "# Level 3: Kumpulkan 3 Bintang\n# Posisi awalmu ada di tengah papan!\n\n"
+}

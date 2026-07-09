@@ -1,0 +1,14 @@
+{
+    "level": 1,
+    "map": [
+        [0, 0, 2, 0, 0],
+        [1, 1, 0, 1, 0],
+        [0, 0, 0, 0, 0],
+        [0, 1, 1, 1, 0],
+        [0, 2, 0, 0, 0]
+    ],
+    "robotStart": { "x": 0, "y": 0 },
+    "totalCoins": 2,
+    "optimalMoves": 13,
+    "starterCode": "# Kumpulkan 2 Bintang \n# Hindari blok oranye\n\nmove_right()\nmove_right()\ncollect()\nmove_down()\nmove_down()\nmove_right()\nmove_right()\nmove_down()\nmove_down()\nmove_left()\nmove_left()\nmove_left()\ncollect()"
+}
