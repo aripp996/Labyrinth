@@ -162,7 +162,8 @@
 
         <!-- Panel Menu -->
         <div class="panel-casual w-[420px] p-8 relative z-20">
-            <div class="badge-casual absolute -top-6 left-1/2 -translate-x-1/2 px-8 py-2 text-white text-xl font-black shadow-md">
+            <div
+                class="badge-casual absolute -top-6 left-1/2 -translate-x-1/2 px-8 py-2 text-white text-xl font-black shadow-md">
                 LABYRINTH
             </div>
 
@@ -252,11 +253,37 @@
             </div>
         </header>
 
+        <section class="game-info-strip w-full max-w-6xl mx-auto z-10">
+            <div class="game-info-card">
+                <div class="game-info-item">
+                    <span class="game-info-label">OBJECTIVE</span>
+                    <span id="objectiveText" class="game-info-value">Kumpulkan semua bintang dan hindari
+                        rintangan.</span>
+                </div>
+                <div class="game-info-divider" aria-hidden="true"></div>
+                <div class="game-info-item">
+                    <span class="game-info-label">PROGRESS</span>
+                    <div class="game-progress">
+                        <div class="game-progress-track" aria-hidden="true">
+                            <div id="progressFill" class="game-progress-fill"></div>
+                        </div>
+                        <span id="progressText" class="game-info-value">0%</span>
+                    </div>
+                </div>
+                <div class="game-info-divider" aria-hidden="true"></div>
+                <div class="game-info-item game-info-item--tip">
+                    <span class="game-info-label">TIP</span>
+                    <span id="tipText" class="game-info-value">Rencanakan jalur sebelum menekan Jalankan.</span>
+                </div>
+            </div>
+        </section>
+
         <!-- Papan Kerja (Kiri Code, Kanan Board) -->
         <main class="flex-1 flex flex-col md:flex-row gap-8 max-w-6xl mx-auto w-full z-10">
             <!-- PANEL KIRI -->
             <section class="panel-casual w-full md:w-1/2 flex flex-col relative mt-6">
-                <div class="badge-casual absolute -top-6 left-1/2 -translate-x-1/2 px-8 py-2 text-white font-black tracking-widest text-lg shadow-sm">
+                <div
+                    class="badge-casual absolute -top-6 left-1/2 -translate-x-1/2 px-8 py-2 text-white font-black tracking-widest text-lg shadow-sm">
                     ALGORITMA
                 </div>
 
@@ -280,13 +307,15 @@
 
             <!-- PANEL KANAN -->
             <section class="panel-casual w-full md:w-1/2 flex flex-col relative mt-6 pb-6">
-                <div class="badge-casual absolute -top-6 left-1/2 -translate-x-1/2 px-8 py-2 text-white font-black tracking-widest text-lg shadow-sm">
+                <div
+                    class="badge-casual absolute -top-6 left-1/2 -translate-x-1/2 px-8 py-2 text-white font-black tracking-widest text-lg shadow-sm">
                     SIMULASI
                 </div>
 
                 <div class="flex-1 flex flex-col items-center justify-center pt-8 gap-4 px-6">
                     <div id="gameBoard" class="game-board"></div>
-                    <div class="w-full max-w-sm bg-white/50 rounded-xl p-2 border-2 border-white/60 h-28 flex flex-col shadow-inner overflow-hidden">
+                    <div
+                        class="w-full max-w-sm bg-white/50 rounded-xl p-2 border-2 border-white/60 h-28 flex flex-col shadow-inner overflow-hidden">
                         <div id="consoleLog" class="flex-1 overflow-y-auto text-xs font-bold space-y-1"></div>
                     </div>
                 </div>
@@ -294,7 +323,8 @@
                 <!-- Overlay Status Permainan -->
                 <div id="statusOverlay"
                     class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm rounded-[28px] hidden flex-col items-center justify-center z-30">
-                    <div class="bg-white border-8 border-yellow-400 rounded-3xl status-card-v2 flex flex-col items-center shadow-2xl">
+                    <div
+                        class="bg-white border-8 border-yellow-400 rounded-3xl status-card-v2 flex flex-col items-center shadow-2xl">
                         <i id="statusIcon" class="fa-solid fa-award text-6xl text-yellow-400 drop-shadow-md"></i>
                         <h1 id="statusText" class="text-3xl font-black text-slate-800">HEBAT!</h1>
                         <p id="statusDesc" class="text-slate-500 font-bold text-center status-desc-v2">Kamu berhasil

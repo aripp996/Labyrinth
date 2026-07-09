@@ -61,6 +61,17 @@ export function loadLevel(index) {
     const level = levels[index];
 
     updateLevelBadge(level.level, levels.length);
+    const objectiveText = qs('objectiveText');
+    const tipText = qs('tipText');
+
+    if (objectiveText) {
+        objectiveText.innerText = `Kumpulkan ${level.totalCoins} bintang pada papan ini.`;
+    }
+    if (tipText) {
+        tipText.innerText = level.level === 1
+            ? 'Mulai dari jalur paling aman dan perhatikan posisi awal robot.'
+            : 'Rancang lintasan singkat untuk tetap efisien dan aman.';
+    }
 
     // Editor kode di-isi ulang lewat callback agar level.js tidak perlu tahu
     // detail implementasi editor (textarea biasa ataupun Monaco Editor).

@@ -13,6 +13,14 @@ import { qs } from '../utils/helper.js';
  */
 export function updateScore(collected, total) {
     qs('scoreText').innerText = `${collected} / ${total}`;
+
+    const progressText = qs('progressText');
+    const progressFill = qs('progressFill');
+    if (progressText && progressFill) {
+        const progress = total > 0 ? Math.round((collected / total) * 100) : 0;
+        progressText.innerText = `${progress}%`;
+        progressFill.style.width = `${progress}%`;
+    }
 }
 
 /**
