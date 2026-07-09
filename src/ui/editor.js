@@ -25,6 +25,39 @@ const LANGUAGE_MAP = {
     cpp: 'cpp'
 };
 
+const COMMANDS = [
+    {
+        label: 'move_up()',
+        insertText: 'move_up()',
+        detail: 'Move robot up',
+        kind: monaco.languages.CompletionItemKind.Function
+    },
+    {
+        label: 'move_down()',
+        insertText: 'move_down()',
+        detail: 'Move robot down',
+        kind: monaco.languages.CompletionItemKind.Function
+    },
+    {
+        label: 'move_left()',
+        insertText: 'move_left()',
+        detail: 'Move robot left',
+        kind: monaco.languages.CompletionItemKind.Function
+    },
+    {
+        label: 'move_right()',
+        insertText: 'move_right()',
+        detail: 'Move robot right',
+        kind: monaco.languages.CompletionItemKind.Function
+    },
+    {
+        label: 'collect()',
+        insertText: 'collect()',
+        detail: 'Collect a star on the current tile',
+        kind: monaco.languages.CompletionItemKind.Function
+    }
+];
+
 // Tema kustom terang, senada dengan palet amber/cream panel-inner & input-box
 // di style.css (bukan vs-dark bawaan Monaco).
 monaco.editor.defineTheme('labyrinthLight', {
@@ -58,6 +91,58 @@ monaco.editor.defineTheme('labyrinthLight', {
 });
 
 let editorInstance = null;
+let completionProvidersRegistered = false;
+let autoSuggestTimer = null;
+
+function getCompletionRange(model, position) {
+    const word = model.getWordUntilPosition(position);
+    return new monaco.Range(position.lineNumber, word.startColumn, position.lineNumber, word.endColumn);
+}
+
+function isEmptyLine(model, position) {
+    return model.getLineContent(position.lineNumber).trim().length === 0;
+}
+
+function triggerSuggestSoon() {
+    if (!editorInstance) return;
+
+    if (autoSuggestTimer) {
+        window.clearTimeout(autoSuggestTimer);
+    }
+
+    autoSuggestTimer = window.setTimeout(() => {
+        if (!editorInstance) return;
+        editorInstance.trigger('labyrinth-autocomplete', 'editor.action.triggerSuggest', {});
+    }, 0);
+}
+
+function registerCompletionProviders() {
+    if (completionProvidersRegistered) return;
+
+    Object.values(LANGUAGE_MAP).forEach((languageId) => {
+        monaco.languages.registerCompletionItemProvider(languageId, {
+            triggerCharacters: ['m', 'c', 'r', 'u', 'd', 'l', 'f', 'i', 'e', 'w', '('],
+            provideCompletionItems(model, position) {
+                const range = getCompletionRange(model, position);
+
+                return {
+                    suggestions: COMMANDS.map((command, index) => ({
+                        label: command.label,
+                        kind: command.kind,
+                        insertText: command.insertText,
+                        detail: command.detail,
+                        filterText: command.label,
+                        sortText: String(index).padStart(2, '0'),
+                        range,
+                        preselect: index === 0
+                    }))
+                };
+            }
+        });
+    });
+
+    completionProvidersRegistered = true;
+}
 
 /**
  * Membuat instance Monaco Editor di dalam elemen container yang diberikan.
@@ -68,6 +153,8 @@ let editorInstance = null;
  */
 export function createEditor(containerId, initialValue, initialLanguage = 'python') {
     const container = document.getElementById(containerId);
+
+    registerCompletionProviders();
 
     editorInstance = monaco.editor.create(container, {
         value: initialValue,
@@ -81,7 +168,34 @@ export function createEditor(containerId, initialValue, initialLanguage = 'pytho
         scrollBeyondLastLine: false,
         renderLineHighlight: 'all',
         tabSize: 4,
-        wordWrap: 'on'
+        wordWrap: 'on',
+        fixedOverflowWidgets: true,
+        suggest: {
+            showIcons: true,
+            showStatusBar: false
+        },
+        quickSuggestions: true,
+        suggestOnTriggerCharacters: true,
+        acceptSuggestionOnEnter: 'on',
+        tabCompletion: 'on'
+    });
+
+    editorInstance.onDidFocusEditorText(() => {
+        triggerSuggestSoon();
+    });
+
+    editorInstance.onMouseDown(() => {
+        triggerSuggestSoon();
+    });
+
+    editorInstance.onDidChangeCursorPosition((event) => {
+        const model = editorInstance.getModel();
+        if (!model) return;
+
+        const position = event.position;
+        if (isEmptyLine(model, position)) {
+            triggerSuggestSoon();
+        }
     });
 
     return editorInstance;

@@ -648,6 +648,87 @@ textarea {
     border-radius: 18px;
 }
 
+#codeEditor .monaco-editor .suggest-widget {
+    min-width: 320px !important;
+    max-width: calc(100% - 16px) !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14) !important;
+}
+
+#codeEditor .monaco-editor .suggest-widget .monaco-list-rows {
+    max-height: 280px !important;
+}
+
+#codeEditor .monaco-editor .suggest-widget .monaco-list-row {
+    min-height: 56px !important;
+    padding: 10px 14px !important;
+    box-sizing: border-box;
+}
+
+#codeEditor .monaco-editor .suggest-widget .monaco-list-row .contents {
+    width: 100%;
+    align-items: flex-start !important;
+}
+
+#codeEditor .monaco-editor .suggest-widget .monaco-list-row .monaco-icon-label {
+    display: grid !important;
+    grid-template-columns: 18px minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 4px;
+    align-items: start;
+    width: 100%;
+}
+
+#codeEditor .monaco-editor .suggest-widget .monaco-list-row .monaco-icon-label>.label-name,
+#codeEditor .monaco-editor .suggest-widget .monaco-list-row .monaco-highlighted-label {
+    grid-column: 2;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+#codeEditor .monaco-editor .suggest-widget .monaco-list-row .monaco-icon-label>.label-description,
+#codeEditor .monaco-editor .suggest-widget .monaco-list-row .details-label {
+    grid-column: 2;
+    display: block;
+    margin-top: 2px;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+    opacity: 0.92;
+}
+
+#codeEditor .monaco-editor .suggest-widget .monaco-list-row .codicon,
+#codeEditor .monaco-editor .suggest-widget .monaco-list-row .suggest-icon {
+    grid-column: 1;
+    align-self: start;
+    margin-top: 2px;
+}
+
+#codeEditor .monaco-editor .suggest-widget .monaco-list-row.focused {
+    background: #fde68a !important;
+}
+
+#codeEditor .monaco-editor .suggest-widget .monaco-list-row.focused .monaco-icon-label>.label-name,
+#codeEditor .monaco-editor .suggest-widget .monaco-list-row.focused .monaco-highlighted-label {
+    color: #78350f !important;
+}
+
+#codeEditor .monaco-editor .suggest-widget .monaco-list-row.focused .monaco-icon-label>.label-description,
+#codeEditor .monaco-editor .suggest-widget .monaco-list-row.focused .details-label {
+    color: #854d0e !important;
+}
+
+#codeEditor .monaco-editor .suggest-widget .monaco-list-row:hover {
+    background: rgba(253, 230, 138, 0.72) !important;
+}
+
+#codeEditor .monaco-editor .suggest-widget .monaco-list {
+    scrollbar-gutter: stable;
+}
+
 .game-board {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
