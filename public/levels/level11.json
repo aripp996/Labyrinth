@@ -1,0 +1,75 @@
+{
+    "level": 11,
+    "map": [
+        [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2
+        ],
+        [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+        ],
+        [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+        ],
+        [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            2
+        ],
+        [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+        ],
+        [
+            2,
+            1,
+            1,
+            0,
+            1,
+            0,
+            2
+        ]
+    ],
+    "robotStart": {
+        "x": 0,
+        "y": 3
+    },
+    "totalCoins": 5,
+    "optimalMoves": 31,
+    "starterCode": "# Level 11: Kumpulkan 5 Bintang\n# Cari jalur efisien di antara persimpangan\n\n"
+}

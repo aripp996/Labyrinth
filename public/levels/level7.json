@@ -1,0 +1,60 @@
+{
+    "level": 7,
+    "map": [
+        [
+            2,
+            0,
+            0,
+            1,
+            0,
+            2
+        ],
+        [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+        ],
+        [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+        ],
+        [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+        ],
+        [
+            2,
+            0,
+            0,
+            0,
+            1,
+            2
+        ]
+    ],
+    "robotStart": {
+        "x": 1,
+        "y": 3
+    },
+    "totalCoins": 4,
+    "optimalMoves": 25,
+    "starterCode": "# Level 7: Kumpulkan 4 Bintang\n# Bintang tersebar di keempat sudut papan\n\n"
+}

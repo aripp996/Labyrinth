@@ -7,15 +7,23 @@ import { delay, parseCodeLines } from '../utils/helper.js';
 import { logMsg, clearLog } from '../ui/console.js';
 import { showEndScreen, hideOverlay } from '../ui/overlay.js';
 import { setRunButtonState, updateScore } from './renderer.js';
-import { renderBoard, initBoard, getCurrentMap, getCollectedCoins, incrementCollectedCoins } from './board.js';
-import { resetRobotPosition, computeNextPosition, moveRobotTo, getRobotPos, MOVE_DELTAS } from './robot.js';
+import { renderBoard } from './board.js';
+import { computeNextPosition, MOVE_DELTAS } from './robot.js';
 import { isOutOfBounds, isWall, isCollectible, collectAt } from './collision.js';
+import {
+    setMap,
+    setRobotPos,
+    getCurrentMap,
+    getRobotPos,
+    incrementCollectedCoins,
+    getCollectedCoins,
+    setCollectedCoins
+} from '../services/game-state.service.js';
 import {
     getCurrentLevel,
     isLastLevel,
     unlockNextLevelIfNeeded,
     getCurrentLevelIndex,
-    getLevels,
     loadLevel
 } from './level.js';
 
@@ -34,10 +42,11 @@ function getEditorCode() {
 }
 
 /** Mereset papan & posisi robot ke kondisi awal level aktif (tanpa reload level). */
-export function initGame() {
-    const level = getCurrentLevel();
-    initBoard(level.map);
-    resetRobotPosition(level.robotStart);
+export async function initGame() {
+    const level = await getCurrentLevel();
+    setMap(level.map);
+    setRobotPos(level.robotStart.x, level.robotStart.y);
+    setCollectedCoins(0);
     updateScore(0, level.totalCoins);
     renderBoard();
 }
@@ -50,13 +59,13 @@ export async function executeCode() {
 
     try {
         hideOverlay();
-        initGame();
+        await initGame();
         clearLog();
 
         const lines = parseCodeLines(getEditorCode());
         logMsg('Memulai langkah...', 'log-active');
 
-        const level = getCurrentLevel();
+        const level = await getCurrentLevel();
         let errorOccurred = false;
 
         for (let i = 0; i < lines.length; i++) {
@@ -84,27 +93,27 @@ export async function executeCode() {
             if (!MOVE_DELTAS[cmd]) {
                 logMsg(`Kode salah: '${cmd}'`, 'log-error');
                 errorOccurred = true;
-                emitEndScreen(false, 'Kode yang kamu ketik tidak dikenali.');
+                emitEndScreen(false, 'Kode yang kamu ketik tidak dikenali.', null, await getCurrentLevel(), await isLastLevel());
                 break;
             }
 
-            const nextPos = computeNextPosition(cmd);
+            const nextPos = computeNextPosition(cmd, getRobotPos());
 
             if (isOutOfBounds(nextPos.x, nextPos.y)) {
                 logMsg('Awas jatuh! Keluar batas.', 'log-error');
                 errorOccurred = true;
-                emitEndScreen(false, 'Karaktermu keluar dari area permainan!');
+                emitEndScreen(false, 'Karaktermu keluar dari area permainan!', null, await getCurrentLevel(), await isLastLevel());
                 break;
             }
 
             if (isWall(getCurrentMap(), nextPos.x, nextPos.y)) {
                 logMsg('Aduh! Menabrak blok.', 'log-error');
                 errorOccurred = true;
-                emitEndScreen(false, 'Karaktermu menabrak halangan.');
+                emitEndScreen(false, 'Karaktermu menabrak halangan.', null, await getCurrentLevel(), await isLastLevel());
                 break;
             }
 
-            moveRobotTo(nextPos);
+            setRobotPos(nextPos.x, nextPos.y);
             renderBoard();
         }
 
@@ -113,14 +122,15 @@ export async function executeCode() {
             if (collected === level.totalCoins) {
                 logMsg('Hore! Level Selesai.', 'log-success');
                 const actualCommands = lines.length;
-                const finishMsg = isLastLevel()
+                const isFinal = await isLastLevel();
+                const finishMsg = isFinal
                     ? 'Kamu berhasil menyelesaikan seluruh level!'
                     : 'Kamu berhasil menyelesaikan tantangan ini!';
-                unlockNextLevelIfNeeded();
-                emitEndScreen(true, finishMsg, actualCommands);
+                await unlockNextLevelIfNeeded();
+                emitEndScreen(true, finishMsg, actualCommands, await getCurrentLevel(), isFinal);
             } else {
                 logMsg(`Masih kurang ${level.totalCoins - collected} bintang.`, 'log-error');
-                emitEndScreen(false, 'Kodenya selesai, tapi masih ada bintang yang tertinggal.');
+                emitEndScreen(false, 'Kodenya selesai, tapi masih ada bintang yang tertinggal.', null, await getCurrentLevel(), await isLastLevel());
             }
         }
     } finally {
@@ -131,46 +141,52 @@ export async function executeCode() {
 
 /** Melanjutkan ke level berikutnya dengan sedikit jeda & log transisi. */
 export async function nextLevel() {
-    const levels = getLevels();
+    // Note: getLevels is no longer directly in game/level.js, we need LevelService
+    const { LevelService } = await import('../services/level.service.js');
     const currentIndex = getCurrentLevelIndex();
-    if (currentIndex >= levels.length - 1 || isExecuting) return;
+    const count = await LevelService.getLevelCount();
+    if (currentIndex >= count - 1 || isExecuting) return;
 
     isExecuting = true;
     setRunButtonState(true);
 
     hideOverlay();
     clearLog();
-    logMsg(`Level ${levels[currentIndex].level} selesai!`, 'log-success');
-    logMsg(`Memuat Level ${levels[currentIndex + 1].level}...`, 'log-active');
+
+    const current = await getCurrentLevel();
+    logMsg(`Level ${current.level} selesai!`, 'log-success');
+
+    const nextLevelData = await LevelService.getLevelById(currentIndex + 1);
+    logMsg(`Memuat Level ${nextLevelData.level}...`, 'log-active');
 
     await delay(1000);
-    loadLevel(currentIndex + 1);
+    await loadLevel(currentIndex + 1);
 
     isExecuting = false;
     setRunButtonState(false);
 }
 
-/** Mengulang papan level aktif tanpa mengubah kode di editor. */
-export function resetGame() {
+/** Kembalikan UI & Reset Board ke awal */
+export async function resetGame() {
     if (isExecuting) return;
     hideOverlay();
-    initGame();
+    await initGame();
     clearLog();
     logMsg('Papan diatur ulang. Ayo coba lagi!');
 }
 
 /** Kembali ke Level 1 (dipakai tombol "MAIN LAGI" setelah menamatkan game). */
-export function restartGame() {
-    loadLevel(0);
+export async function restartGame() {
+    await loadLevel(0);
 }
 
-function emitEndScreen(isSuccess, desc, actualCommands = null) {
+function emitEndScreen(isSuccess, desc, actualCommands = null, levelData, isLast) {
     showEndScreen({
         isSuccess,
         desc,
         actualCommands,
-        level: getCurrentLevel(),
-        isLastLevel: isLastLevel(),
+        level: levelData,
+        isLastLevel: isLast,
         onNext: nextLevel,
         onRestart: restartGame,
         onReset: resetGame

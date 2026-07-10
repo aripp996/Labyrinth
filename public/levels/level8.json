@@ -1,0 +1,60 @@
+{
+    "level": 8,
+    "map": [
+        [
+            2,
+            1,
+            0,
+            0,
+            0,
+            2
+        ],
+        [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+        ],
+        [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+        ],
+        [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            1,
+            1,
+            1,
+            2
+        ]
+    ],
+    "robotStart": {
+        "x": 3,
+        "y": 0
+    },
+    "totalCoins": 4,
+    "optimalMoves": 23,
+    "starterCode": "# Level 8: Kumpulkan 4 Bintang\n# Lorong sempit, hindari jalan buntu\n\n"
+}

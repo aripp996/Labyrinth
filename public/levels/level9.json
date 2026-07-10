@@ -1,0 +1,60 @@
+{
+    "level": 9,
+    "map": [
+        [
+            2,
+            0,
+            1,
+            0,
+            0,
+            2
+        ],
+        [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+        ],
+        [
+            0,
+            1,
+            0,
+            2,
+            1,
+            0
+        ],
+        [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+        ],
+        [
+            2,
+            1,
+            0,
+            0,
+            0,
+            2
+        ]
+    ],
+    "robotStart": {
+        "x": 0,
+        "y": 3
+    },
+    "totalCoins": 5,
+    "optimalMoves": 25,
+    "starterCode": "# Level 9: Kumpulkan 5 Bintang\n# Semakin banyak bintang, semakin banyak strategi!\n\n"
+}

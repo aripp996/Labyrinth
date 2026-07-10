@@ -1,6 +1,7 @@
 /* ========================================================================= */
 /* GAME / ROBOT.JS                                                          */
-/* Menyimpan posisi robot & tabel delta pergerakan (kode -> arah).          */
+/* Modul murni yang menyimpan tabel pergerakan & fungsi hitung koordinat.   */
+/* Tidak menyimpan state (robotPos disimpan di game-state.service).         */
 /* ========================================================================= */
 
 export const MOVE_DELTAS = {
@@ -10,37 +11,15 @@ export const MOVE_DELTAS = {
     'move_up()': { dx: 0, dy: -1 }
 };
 
-let robotPos = { x: 0, y: 0 };
-
-/** Mengembalikan posisi robot saat ini (salinan, bukan referensi). */
-export function getRobotPos() {
-    return { ...robotPos };
-}
-
-/**
- * Menaruh robot ke posisi awal level.
- * @param {{x:number,y:number}} start
- */
-export function resetRobotPosition(start) {
-    robotPos = { x: start.x, y: start.y };
-}
-
 /**
  * Menghitung posisi baru berdasarkan perintah kode, tanpa memindahkan robot.
  * @param {string} cmd - misal 'move_right()'
+ * @param {{x:number,y:number}} currentPos - koordinat saat ini
  * @returns {{x:number,y:number}|null} null jika perintah tidak dikenali
  */
-export function computeNextPosition(cmd) {
+export function computeNextPosition(cmd, currentPos) {
     const delta = MOVE_DELTAS[cmd];
     if (!delta) return null;
-    return { x: robotPos.x + delta.dx, y: robotPos.y + delta.dy };
+    return { x: currentPos.x + delta.dx, y: currentPos.y + delta.dy };
 }
 
-/**
- * Memindahkan robot ke posisi baru (setelah validasi collision dilakukan
- * oleh modul collision.js).
- * @param {{x:number,y:number}} pos
- */
-export function moveRobotTo(pos) {
-    robotPos = { x: pos.x, y: pos.y };
-}

@@ -3,50 +3,53 @@
 /* Halaman Pengaturan: pemilihan bahasa koding yang dipakai di editor.      */
 /* ========================================================================= */
 import { qs } from '../utils/helper.js';
-import { getPreferences, setPref, StorageKeys } from '../storage/storage.js';
+import { SettingsService } from '../services/settings.service.js';
 import { toggleCheatSheetVisibility } from './cheatsheet.js';
 
 /**
  * Toggle antara Menu Utama <-> Halaman Pengaturan.
  * @param {boolean} showSetting
  */
-export function toggleSettingPage(showSetting) {
+export async function toggleSettingPage(showSetting) {
+    const menuPage = qs('menuPage');
+    const settingPage = qs('settingPage');
+
     if (showSetting) {
-        qs('menuPage').classList.add('hidden');
-        qs('settingPage').classList.remove('hidden');
-        loadSettingsToUI();
+        menuPage.classList.add('hidden');
+        settingPage.classList.remove('hidden');
+        await loadSettingsToUI();
     } else {
-        qs('settingPage').classList.add('hidden');
-        qs('menuPage').classList.remove('hidden');
+        settingPage.classList.add('hidden');
+        menuPage.classList.remove('hidden');
     }
 }
 
 /**
  * Menerapkan nilai preference ke toggle switch HTML saat halaman dibuka
  */
-function loadSettingsToUI() {
-    const prefs = getPreferences();
-    if (qs('toggleCheatSheet')) qs('toggleCheatSheet').checked = prefs.cheatSheet;
-    if (qs('toggleSound')) qs('toggleSound').checked = prefs.sound;
-    if (qs('toggleHints')) qs('toggleHints').checked = prefs.hints;
+async function loadSettingsToUI() {
+    const prefs = await SettingsService.getSettings();
+    if (qs('toggleCheatSheet')) qs('toggleCheatSheet').checked = !!prefs.cheatSheet;
+    if (qs('toggleSound')) qs('toggleSound').checked = !!prefs.sound;
+    if (qs('toggleHints')) qs('toggleHints').checked = !!prefs.hints;
 }
 
 /**
  * Inisialisasi event listener untuk setiap toggle switch
  */
 export function initSettingsUI() {
-    const attachToggle = (id, storageKey) => {
+    const attachToggle = (id, key) => {
         const el = qs(id);
         if (el) {
-            el.addEventListener('change', (e) => {
-                setPref(storageKey, e.target.checked);
+            el.addEventListener('change', async (e) => {
+                await SettingsService.saveSetting(key, e.target.checked);
             });
         }
     };
 
-    attachToggle('toggleCheatSheet', StorageKeys.PREF_CHEAT_SHEET);
-    attachToggle('toggleSound', StorageKeys.PREF_SOUND);
-    attachToggle('toggleHints', StorageKeys.PREF_HINTS);
+    attachToggle('toggleCheatSheet', SettingsService.KEYS.CHEAT_SHEET);
+    attachToggle('toggleSound', SettingsService.KEYS.SOUND);
+    attachToggle('toggleHints', SettingsService.KEYS.HINTS);
 
     // Khusus untuk Cheat Sheet, langsung ubah visibilitas UI secara real-time
     const cheatToggle = qs('toggleCheatSheet');

@@ -2,7 +2,7 @@
 /* AUTH / REGISTER.JS                                                       */
 /* ========================================================================= */
 import { qs } from '../utils/helper.js';
-import { findUserByUsername, findUserByEmail, addUser } from '../storage/storage.js';
+import { AuthService } from '../services/auth.service.js';
 
 /**
  * Menginisialisasi form register: toggle password, validasi, & submit handler.
@@ -22,7 +22,7 @@ export function initRegister({ onRegisterSuccess }) {
         registerEyeIcon.classList.toggle('fa-eye-slash', isHidden);
     });
 
-    registerForm.addEventListener('submit', (e) => {
+    registerForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
         const username = qs('regUsername').value.trim();
@@ -60,30 +60,25 @@ export function initRegister({ onRegisterSuccess }) {
             return;
         }
 
-        if (findUserByUsername(username)) {
-            error.innerHTML = '⚠ Username sudah digunakan.';
-            return;
+        try {
+            await AuthService.register(username, email, password);
+
+            error.style.color = '#16a34a';
+            error.innerHTML = '✅ Akun berhasil dibuat!<br>Mengalihkan ke halaman login...';
+
+            button.disabled = true;
+            button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> MEMBUAT...';
+
+            setTimeout(() => {
+                registerForm.reset();
+                button.disabled = false;
+                button.innerHTML = '<i class="fa-solid fa-user-plus mr-2"></i> BUAT AKUN';
+                error.innerHTML = '';
+
+                onRegisterSuccess();
+            }, 1500);
+        } catch (err) {
+            error.innerHTML = `⚠ ${err.message}`;
         }
-        if (findUserByEmail(email)) {
-            error.innerHTML = '⚠ Email sudah terdaftar.';
-            return;
-        }
-
-        addUser({ username, email, password });
-
-        error.style.color = '#16a34a';
-        error.innerHTML = '✅ Akun berhasil dibuat!<br>Mengalihkan ke halaman login...';
-
-        button.disabled = true;
-        button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> MEMBUAT...';
-
-        setTimeout(() => {
-            registerForm.reset();
-            button.disabled = false;
-            button.innerHTML = '<i class="fa-solid fa-user-plus mr-2"></i> BUAT AKUN';
-            error.innerHTML = '';
-
-            onRegisterSuccess();
-        }, 1500);
     });
 }

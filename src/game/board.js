@@ -1,41 +1,16 @@
 /* ========================================================================= */
 /* GAME / BOARD.JS                                                          */
-/* Menyimpan state grid (currentMap) & merender papan 5x5 ke DOM.           */
+/* Modul khusus untuk merender papan grid ke DOM. Tidak menyimpan state.    */
 /* ========================================================================= */
 import { qs } from '../utils/helper.js';
-import { getRobotPos } from './robot.js';
+import { getCurrentMap, getRobotPos } from '../services/game-state.service.js';
 
 const BOARD_SIZE = 5;
-
-let currentMap = [];
-let collectedCoins = 0;
-
-/** Mengembalikan referensi map aktif (boleh dimutasi oleh collision.js). */
-export function getCurrentMap() {
-    return currentMap;
-}
-
-export function getCollectedCoins() {
-    return collectedCoins;
-}
-
-export function incrementCollectedCoins() {
-    collectedCoins += 1;
-    return collectedCoins;
-}
-
-/**
- * Menyalin ulang map dari data level (deep clone) & mereset jumlah koin.
- * @param {Array<Array<number>>} levelMap
- */
-export function initBoard(levelMap) {
-    currentMap = JSON.parse(JSON.stringify(levelMap));
-    collectedCoins = 0;
-}
 
 /** Menggambar ulang seluruh grid papan + posisi robot saat ini. */
 export function renderBoard() {
     const board = qs('gameBoard');
+    const currentMap = getCurrentMap();
     const robotPos = getRobotPos();
 
     board.innerHTML = '';
@@ -50,3 +25,4 @@ export function renderBoard() {
         }
     }
 }
+

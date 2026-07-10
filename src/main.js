@@ -11,13 +11,15 @@ import { initRegister } from './auth/register.js';
 import { showScreen, logoutSPA } from './ui/navigation.js';
 import { toggleSettingPage, initSettingsUI } from './ui/setting.js';
 import { createEditor, getEditorValue, setEditorValue, setEditorLanguage } from './ui/editor.js';
-import { fetchLevels, loadLevel, registerEditorSetValue } from './game/level.js';
+import { loadLevel, registerEditorSetValue } from './game/level.js';
+import { LevelService } from './services/level.service.js';
 import { executeCode, resetGame, nextLevel, registerEditorGetValue } from './game/movement.js';
 import { initCheatSheet, toggleCheatSheetVisibility } from './ui/cheatsheet.js';
-import { getPreferences } from './storage/storage.js';
+import { SettingsService } from './services/settings.service.js';
 import { renderWorldMap } from './ui/world-map.js';
 
 async function bootstrap() {
+    console.log('[TRACE] main.js bootstrap() started');
     /* ---------------------- AUTH: LOGIN & REGISTER ---------------------- */
     initLogin({
         onLoginSuccess: () => showScreen('menu')
@@ -38,15 +40,17 @@ async function bootstrap() {
     });
 
     /* --------------------------- LEVEL DATA ------------------------------ */
-    // Level dimuat dari file JSON terpisah (levels/level1.json ... level5.json)
-    // lewat fetch(), bukan hardcoded di dalam kode JS.
-    await fetchLevels();
+    console.log('[TRACE] Awaiting LevelService.fetchLevels()');
+    await LevelService.fetchLevels();
+    console.log('[TRACE] LevelService.fetchLevels() complete');
 
     /* --------------------------- UI --------------------------------------- */
+    console.log('[TRACE] Prior to initLanding');
     initLanding();
     initModal();
     initCheatSheet('cheatSheetContainer');
-    toggleCheatSheetVisibility(getPreferences().cheatSheet);
+    const prefs = await SettingsService.getSettings();
+    toggleCheatSheetVisibility(prefs.cheatSheet);
 
     /* --------------------------- MONACO EDITOR ---------------------------- */
     createEditor('codeEditor', '', 'python');
@@ -54,11 +58,11 @@ async function bootstrap() {
     registerEditorSetValue(setEditorValue);
 
     /* ----------------------------- MAIN MENU ------------------------------ */
-    qs('btnStart').addEventListener('click', () => {
+    qs('btnStart').addEventListener('click', async () => {
         showScreen('world-map');
-        renderWorldMap((index) => {
+        await renderWorldMap(async (index) => {
             showScreen('game');
-            loadLevel(index);
+            await loadLevel(index);
         });
     });
 
@@ -79,11 +83,11 @@ async function bootstrap() {
     initSettingsUI();
 
     /* ----------------------------- GAME SCREEN ----------------------------- */
-    qs('btnBackToMap').addEventListener('click', () => {
+    qs('btnBackToMap').addEventListener('click', async () => {
         showScreen('world-map');
-        renderWorldMap((index) => {
+        await renderWorldMap(async (index) => {
             showScreen('game');
-            loadLevel(index);
+            await loadLevel(index);
         });
     });
     qs('runBtn').addEventListener('click', executeCode);

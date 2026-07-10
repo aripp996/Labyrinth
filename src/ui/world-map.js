@@ -4,20 +4,21 @@
  * menyambungkan tombol-tombol level ke navigasi gameplay.
  */
 import { qs } from '../utils/helper.js';
-import { getLevels } from '../game/level.js';
-import { getUnlockedLevel } from '../storage/storage.js';
+import { LevelService } from '../services/level.service.js';
+import { ProgressService } from '../services/progress.service.js';
 import { createLevelNode } from './level-node.js';
 import { showScreen } from './navigation.js';
 
 let svgsCreated = false;
 
-export function renderWorldMap(onSelectLevel) {
+export async function renderWorldMap(onSelectLevel) {
     const container = qs('worldMapContent');
     if (!container) return;
 
     container.innerHTML = '';
-    const levels = getLevels();
-    const unlockedLevel = getUnlockedLevel();
+    const levels = await LevelService.getLevels();
+    const progress = await ProgressService.getProgress();
+    const unlockedLevel = progress.unlockedLevel;
 
     // Map properties
     const totalHeight = 150 + (levels.length * 130);

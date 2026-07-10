@@ -1,0 +1,60 @@
+{
+    "level": 6,
+    "map": [
+        [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+        ],
+        [
+            0,
+            1,
+            0,
+            1,
+            0,
+            2
+        ],
+        [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+        ],
+        [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+        ],
+        [
+            2,
+            0,
+            0,
+            0,
+            0,
+            2
+        ]
+    ],
+    "robotStart": {
+        "x": 0,
+        "y": 0
+    },
+    "totalCoins": 3,
+    "optimalMoves": 17,
+    "starterCode": "# Level 6: Kumpulkan 3 Bintang\n# Papan lebih besar (6x6), rencanakan rutemu!\n\n"
+}

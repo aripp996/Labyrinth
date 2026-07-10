@@ -1741,7 +1741,8 @@ input:checked+.toggle-bg .toggle-dot {
 .btn-landing-start:hover {
     transform: translateY(-4px) scale(1.02);
     box-shadow: inset 0 -8px 0 0 #15803d, 0 20px 25px -5px rgba(34, 197, 94, 0.5);
-    animation: none; /* Pause pulse on hover */
+    animation: none;
+    /* Pause pulse on hover */
 }
 
 .btn-landing-start:active {
@@ -1750,8 +1751,17 @@ input:checked+.toggle-bg .toggle-dot {
 }
 
 @keyframes btn-pulse {
-    0%, 100% { transform: scale(1); box-shadow: inset 0 -6px 0 0 #15803d, 0 10px 15px -3px rgba(34, 197, 94, 0.4); }
-    50% { transform: scale(1.02); box-shadow: inset 0 -6px 0 0 #15803d, 0 15px 20px -3px rgba(34, 197, 94, 0.6); }
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: inset 0 -6px 0 0 #15803d, 0 10px 15px -3px rgba(34, 197, 94, 0.4);
+    }
+
+    50% {
+        transform: scale(1.02);
+        box-shadow: inset 0 -6px 0 0 #15803d, 0 15px 20px -3px rgba(34, 197, 94, 0.6);
+    }
 }
 
 .cloud-float {
@@ -1759,8 +1769,13 @@ input:checked+.toggle-bg .toggle-dot {
 }
 
 @keyframes cloud-float {
-    from { transform: translateX(0) scale(var(--tw-scale-x, 1)); }
-    to { transform: translateX(20px) scale(var(--tw-scale-x, 1)); }
+    from {
+        transform: translateX(0) scale(var(--tw-scale-x, 1));
+    }
+
+    to {
+        transform: translateX(20px) scale(var(--tw-scale-x, 1));
+    }
 }
 
 .star-twinkle {
@@ -1768,8 +1783,17 @@ input:checked+.toggle-bg .toggle-dot {
 }
 
 @keyframes star-twinkle {
-    0%, 100% { opacity: 0.6; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.2); }
+
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
 }
 
 .tree-sway {
@@ -1778,8 +1802,13 @@ input:checked+.toggle-bg .toggle-dot {
 }
 
 @keyframes tree-sway {
-    0% { transform: rotate(-2deg); }
-    100% { transform: rotate(2deg); }
+    0% {
+        transform: rotate(-2deg);
+    }
+
+    100% {
+        transform: rotate(2deg);
+    }
 }
 
 .sun-glow {
@@ -1787,8 +1816,15 @@ input:checked+.toggle-bg .toggle-dot {
 }
 
 @keyframes sun-glow {
-    0% { transform: scale(1); filter: drop-shadow(0 0 10px #fde047); }
-    100% { transform: scale(1.05); filter: drop-shadow(0 0 25px #fde047); }
+    0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 10px #fde047);
+    }
+
+    100% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 25px #fde047);
+    }
 }
 
 @keyframes rotate {

@@ -7,10 +7,11 @@ import { showModal } from './modal.js';
 import { showScreen } from './navigation.js';
 
 export function initLanding() {
+    console.log('[TRACE] initLanding() executed');
     const btnStart = qs('btnLandingStart');
-
     if (btnStart) {
         btnStart.addEventListener('click', () => {
+            console.log('[TRACE] Landing Page -> Start Button Clicked!');
             // Tampilkan login required modal sebelum mengizinkan pemain masuk ke menu Login
             showModal({
                 title: 'Login Required',
