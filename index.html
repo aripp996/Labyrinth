@@ -44,9 +44,45 @@
     </div>
 
     <!-- ========================================================================= -->
-    <!-- ADEGAN 0: LAYAR LOGIN (Ditampilkan paling pertama)                        -->
+    <!-- ADEGAN 0: LANDING SCREEN (Ditampilkan paling pertama)                     -->
     <!-- ========================================================================= -->
-    <div id="screen-login" class="screen-container active-screen">
+    <div id="screen-landing" class="screen-container active-screen">
+        <!-- Dekorasi Environment Labyrinth -->
+        <div class="cloud cloud1 cloud-float"></div>
+        <div class="cloud cloud2 cloud-float"></div>
+        <div class="cloud cloud3 cloud-float"></div>
+        <div class="sun sun-glow">☀️</div>
+        <div class="star star1 star-twinkle">⭐</div>
+        <div class="star star2 star-twinkle">⭐</div>
+        <div class="star star3 star-twinkle">⭐</div>
+        <div class="tree tree-left tree-sway">🌳</div>
+        <div class="tree tree-right tree-sway">🌳</div>
+        <div class="flower flower1">🌼</div>
+        <div class="flower flower2">🌼</div>
+        <div class="flower flower3">🌼</div>
+        <div class="grass-floor"></div>
+
+        <!-- Panel Konten Landing -->
+        <div class="z-10 relative flex flex-col items-center justify-center h-full">
+            <div class="title text-center mb-12">
+                <h1 class="text-6xl md:text-7xl font-black text-white drop-shadow-[0_4px_4px_rgba(0,0,0,0.5)] tracking-widest mb-2 border-amber-900" style="-webkit-text-stroke: 2px #78350f;">
+                    LABYRINTH
+                </h1>
+                <p class="text-2xl text-amber-50 font-bold drop-shadow-[0_2px_2px_rgba(0,0,0,0.4)]">
+                    Learn Programming Through Adventure
+                </p>
+            </div>
+
+            <button id="btnLandingStart" class="btn-landing-start btn-casual px-16 py-6 text-3xl font-black rounded-[2rem] text-white">
+                PRESS START
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- ADEGAN 1: LAYAR LOGIN (Disembunyikan, muncul setelah Landing)             -->
+    <!-- ========================================================================= -->
+    <div id="screen-login" class="screen-container hidden">
 
         <!-- Dekorasi Background Login (Awan, Bintang, dll) -->
         <div class="cloud cloud1"></div>

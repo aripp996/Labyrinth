@@ -7,6 +7,7 @@ import { qs } from '../utils/helper.js';
 import { showModal } from './modal.js';
 
 const SCREENS = {
+    landing: 'screen-landing',
     login: 'screen-login',
     register: 'screen-register',
     menu: 'screen-menu',

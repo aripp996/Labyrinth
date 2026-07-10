@@ -4,6 +4,7 @@
 /* storage) dan memasang event listener tombol-tombol di index.html.       */
 /* ========================================================================= */
 import { qs } from './utils/helper.js';
+import { initLanding } from './ui/landing.js';
 import { initModal } from './ui/modal.js';
 import { initLogin } from './auth/login.js';
 import { initRegister } from './auth/register.js';
@@ -42,6 +43,7 @@ async function bootstrap() {
     await fetchLevels();
 
     /* --------------------------- UI --------------------------------------- */
+    initLanding();
     initModal();
     initCheatSheet('cheatSheetContainer');
     toggleCheatSheetVisibility(getPreferences().cheatSheet);
