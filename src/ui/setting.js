@@ -5,6 +5,7 @@
 import { qs } from '../utils/helper.js';
 import { SettingsService } from '../services/settings.service.js';
 import { toggleCheatSheetVisibility } from './cheatsheet.js';
+import { audioManager } from '../assets/audio/audio-manager.js';
 
 /**
  * Toggle antara Menu Utama <-> Halaman Pengaturan.
@@ -30,8 +31,18 @@ export async function toggleSettingPage(showSetting) {
 async function loadSettingsToUI() {
     const prefs = await SettingsService.getSettings();
     if (qs('toggleCheatSheet')) qs('toggleCheatSheet').checked = !!prefs.cheatSheet;
-    if (qs('toggleSound')) qs('toggleSound').checked = !!prefs.sound;
+
+    if (qs('toggleSound')) {
+        const isSound = !!prefs.sound;
+        qs('toggleSound').checked = isSound;
+        audioManager.setSoundEnabled(isSound);
+        audioManager.setMusicEnabled(isSound);
+    }
+
     if (qs('toggleHints')) qs('toggleHints').checked = !!prefs.hints;
+
+    // Ensure visibility persists correctly after backend extraction
+    toggleCheatSheetVisibility(!!prefs.cheatSheet);
 }
 
 /**
@@ -47,15 +58,43 @@ export function initSettingsUI() {
         }
     };
 
-    attachToggle('toggleCheatSheet', SettingsService.KEYS.CHEAT_SHEET);
-    attachToggle('toggleSound', SettingsService.KEYS.SOUND);
-    attachToggle('toggleHints', SettingsService.KEYS.HINTS);
+    attachToggle('toggleCheatSheet', SettingsService.KEYS.PREF_CHEAT_SHEET);
+    attachToggle('toggleHints', SettingsService.KEYS.PREF_HINTS);
+
+    // Custom binding for Sound handling cascading SFX + BGM overrides
+    const soundToggle = qs('toggleSound');
+    if (soundToggle) {
+        soundToggle.addEventListener('change', async (e) => {
+            const enabled = e.target.checked;
+
+            // Async commit bridging native music parity back to schema
+            await SettingsService.saveSetting(SettingsService.KEYS.PREF_SOUND, enabled);
+
+            // Execute synchronous hardware locks
+            audioManager.setSoundEnabled(enabled);
+            audioManager.setMusicEnabled(enabled);
+
+            // Execute programmatic BGM recovery
+            if (enabled) {
+                const landing = qs('screen-landing');
+                const map = qs('screen-world-map');
+                const game = qs('screen-game');
+
+                if (landing && landing.classList.contains('active-screen')) {
+                    audioManager.playMusic('landing');
+                } else if (map && map.classList.contains('active-screen')) {
+                    audioManager.playMusic('world-map');
+                } else if (game && game.classList.contains('active-screen')) {
+                    audioManager.playMusic('gameplay');
+                }
+            }
+        });
+    }
 
     // Khusus untuk Cheat Sheet, langsung ubah visibilitas UI secara real-time
     const cheatToggle = qs('toggleCheatSheet');
     if (cheatToggle) {
         cheatToggle.addEventListener('change', (e) => {
-            setPref(StorageKeys.PREF_CHEAT_SHEET, e.target.checked);
             toggleCheatSheetVisibility(e.target.checked);
         });
     }

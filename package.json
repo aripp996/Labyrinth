@@ -5,14 +5,26 @@
   "type": "module",
   "description": "Project Labyrinth - educational coding game (v2.0 modular ES Modules + Vite + Monaco Editor)",
   "scripts": {
-    "dev": "vite",
+    "dev": "concurrently \"vite\" \"cd backend && npm run dev\"",
+    "frontend": "vite",
+    "backend": "cd backend && npm run dev",
     "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "monaco-editor": "^0.50.0"
+    "@prisma/client": "5.22.0",
+    "bcrypt": "^6.0.0",
+    "concurrently": "^10.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "monaco-editor": "^0.50.0",
+    "pg": "^8.22.0",
+    "prisma": "5.22.0"
   },
   "devDependencies": {
+    "nodemon": "^3.1.14",
     "vite": "^5.4.10"
   }
 }

@@ -1,0 +1,107 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Core Relations
+  progress      Progress?
+  settings      Settings?
+  levelProgress LevelProgress[]
+
+  // Future V5 Relations
+  achievements       Achievement[]
+  leaderboardEntries Leaderboard[]
+  statistics         Statistics?
+}
+
+model Progress {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  unlockedLevel Int      @default(1)
+  lastLevel     Int      @default(1)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Settings {
+  id         String   @id @default(uuid())
+  userId     String   @unique
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cheatSheet Boolean  @default(true)
+  sound      Boolean  @default(true)
+  music      Boolean  @default(true)
+  animation  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model LevelProgress {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  levelNumber Int
+  completed   Boolean  @default(false)
+  stars       Int      @default(0)
+  score       Int      @default(0)
+  timeSpentMs Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([userId, levelNumber]) // A user has only one progression entry per level
+}
+
+// ==========================================
+// V5 FUTURE READY ENTITIES
+// ==========================================
+
+model Achievement {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type       String // Examples: "SPEEDRUNNER", "COMPLETIONIST", "NO_DEATH"
+  unlockedAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, type]) // A user can only unlock a specific achievement type once
+}
+
+model Leaderboard {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  levelNumber Int
+  score       Int
+  timeSpentMs Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([levelNumber, score(sort: Desc)]) // Optimizes leaderboard queries
+}
+
+model Statistics {
+  id                  String   @id @default(uuid())
+  userId              String   @unique
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  totalTimePlayedMs   Int      @default(0)
+  totalDeaths         Int      @default(0)
+  totalCoinsCollected Int      @default(0)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
