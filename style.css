@@ -79,15 +79,15 @@ body::after {
 /* ========================================================================= */
 .panel-casual {
     background-color: #fde68a;
-    border: 7px solid #ffffff;
+    border: 6px solid #ffffff;
     border-radius: 32px;
-    box-shadow: 0 8px 0 rgba(217, 119, 6, 0.16), 0 16px 24px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 }
 
 .panel-inner {
     background-color: #fef3c7;
     border: 4px solid #f59e0b;
-    border-radius: 22px;
+    border-radius: 24px;
 }
 
 .btn-casual {
@@ -97,19 +97,20 @@ body::after {
     color: white;
     font-weight: 900;
     text-transform: uppercase;
-    box-shadow: 0 5px 0 #4d7c0f, 0 10px 16px rgba(0, 0, 0, 0.14);
-    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    box-shadow: 0 6px 0 #4d7c0f, 0 10px 16px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), filter 0.2s ease;
     cursor: pointer;
 }
 
 .btn-casual:hover {
-    transform: translateY(-1px) scale(1.01);
-    filter: brightness(1.02);
+    transform: translateY(-4px) scale(1.05);
+    filter: brightness(1.05);
+    box-shadow: 0 8px 0 #4d7c0f, 0 14px 24px rgba(0, 0, 0, 0.15);
 }
 
 .btn-casual:active {
-    transform: translateY(3px);
-    box-shadow: 0 2px 0 #4d7c0f, 0 6px 8px rgba(0, 0, 0, 0.14);
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #4d7c0f, 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .btn-casual:disabled {
@@ -159,9 +160,9 @@ body::after {
     width: 380px;
     background: #fde68a;
     border: 6px solid white;
-    border-radius: 30px;
+    border-radius: 32px;
     padding: 34px 34px 40px;
-    box-shadow: 0 8px 0 rgba(217, 119, 6, .18), 0 18px 26px rgba(0, 0, 0, .12);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
     animation: panelShow .7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
@@ -493,16 +494,16 @@ body::after {
 /* POLISH — TOMBOL IKON BULAT (Back, Reset) & HEADER GAME RESPONSIVE        */
 /* ========================================================================= */
 .icon-btn-round {
-    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), filter 0.2s ease;
 }
 
 .icon-btn-round:hover {
-    transform: translateY(-1px) scale(1.03);
-    filter: brightness(1.02);
+    transform: translateY(-4px) scale(1.05);
+    filter: brightness(1.05);
 }
 
 .icon-btn-round:active {
-    transform: translateY(2px);
+    transform: translateY(4px) scale(0.95);
     box-shadow: none !important;
 }
 
