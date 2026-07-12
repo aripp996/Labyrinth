@@ -8,7 +8,8 @@ export async function isBackendAvailable() {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 600);
 
-        const res = await fetch('http://localhost:3000/health', { signal: controller.signal });
+        const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+        const res = await fetch(`${API_BASE_URL}/health`, { signal: controller.signal });
         clearTimeout(timeoutId);
 
         backendStatus = res.ok;

@@ -9,7 +9,8 @@ import {
 } from '../storage/storage.js';
 import { isBackendAvailable } from '../utils/api.js';
 
-const API_URL = 'http://localhost:3000/api/progress';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+const API_URL = `${API_BASE_URL}/api/progress`;
 
 function getHeaders() {
     const token = localStorage.getItem('accessToken');
