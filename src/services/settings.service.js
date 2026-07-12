@@ -21,19 +21,27 @@ function getHeaders() {
 export const SettingsService = {
     async getSettings() {
         try {
-            if (!(await isBackendAvailable())) throw new Error('Offline mode');
+            if (!(await isBackendAvailable())) {
+                console.warn('Offline mode: Using localStorage for settings GET');
+                return getPreferences();
+            }
             const res = await fetch(API_URL, { headers: getHeaders() });
             if (!res.ok) throw new Error('API fetch failed');
             return await res.json();
         } catch (error) {
-            console.warn('API error, falling back to localStorage for settings GET');
-            return getPreferences();
+            console.error('API error retrieving settings:', error);
+            // Fallback only if strictly offline previously handled above.
+            throw error;
         }
     },
 
     async saveSetting(key, value) {
         try {
-            if (!(await isBackendAvailable())) throw new Error('Offline mode');
+            if (!(await isBackendAvailable())) {
+                console.warn('Offline mode: Using localStorage for settings save');
+                setPref(key, value);
+                return;
+            }
             let modelKey = key;
             if (key === StorageKeys.PREF_CHEAT_SHEET) modelKey = 'cheatSheet';
             if (key === StorageKeys.PREF_SOUND) modelKey = 'sound';
@@ -46,14 +54,19 @@ export const SettingsService = {
             });
             if (!res.ok) throw new Error('API save failed');
         } catch (error) {
-            console.warn('API error, falling back to localStorage for settings save', error);
-            setPref(key, value);
+            console.error('API error saving setting:', error);
         }
     },
 
     async saveSettings(settingsObj) {
         try {
-            if (!(await isBackendAvailable())) throw new Error('Offline mode');
+            if (!(await isBackendAvailable())) {
+                console.warn('Offline mode: Using localStorage for multi-settings save');
+                for (const [key, val] of Object.entries(settingsObj)) {
+                    setPref(key, val);
+                }
+                return;
+            }
             const body = {};
             for (const [key, val] of Object.entries(settingsObj)) {
                 let modelKey = key;
@@ -70,10 +83,7 @@ export const SettingsService = {
             });
             if (!res.ok) throw new Error('API save failed');
         } catch (error) {
-            console.warn('API error, falling back to localStorage for multi-settings save');
-            for (const [key, val] of Object.entries(settingsObj)) {
-                setPref(key, val);
-            }
+            console.error('API error saving multi-settings:', error);
         }
     },
 

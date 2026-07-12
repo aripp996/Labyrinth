@@ -15,9 +15,8 @@ model User {
   username     String   @unique
   email        String   @unique
   passwordHash String
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  deletedAt    DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   // Core Relations
   progress      Progress?
@@ -34,11 +33,10 @@ model Progress {
   id            String   @id @default(uuid())
   userId        String   @unique
   user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  unlockedLevel Int      @default(0)
-  lastLevel     Int      @default(0)
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  deletedAt     DateTime?
+  unlockedLevel Int      @default(1)
+  lastLevel     Int      @default(1)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 }
 
 model Settings {
@@ -49,11 +47,8 @@ model Settings {
   sound      Boolean  @default(true)
   music      Boolean  @default(true)
   animation  Boolean  @default(true)
-  language   String   @default("en")
-  theme      String   @default("dark")
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
-  deletedAt  DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
 
 model LevelProgress {
@@ -65,9 +60,8 @@ model LevelProgress {
   stars       Int      @default(0)
   score       Int      @default(0)
   timeSpentMs Int      @default(0)
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  deletedAt   DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@unique([userId, levelNumber]) // A user has only one progression entry per level
 }
@@ -80,7 +74,7 @@ model Achievement {
   id         String   @id @default(uuid())
   userId     String
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  type       String   // Examples: "SPEEDRUNNER", "COMPLETIONIST", "NO_DEATH"
+  type       String // Examples: "SPEEDRUNNER", "COMPLETIONIST", "NO_DEATH"
   unlockedAt DateTime @default(now())
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt

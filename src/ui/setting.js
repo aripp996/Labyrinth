@@ -32,6 +32,9 @@ async function loadSettingsToUI() {
     if (qs('toggleCheatSheet')) qs('toggleCheatSheet').checked = !!prefs.cheatSheet;
     if (qs('toggleSound')) qs('toggleSound').checked = !!prefs.sound;
     if (qs('toggleHints')) qs('toggleHints').checked = !!prefs.hints;
+
+    // Ensure visibility persists correctly after backend extraction
+    toggleCheatSheetVisibility(!!prefs.cheatSheet);
 }
 
 /**
@@ -47,15 +50,14 @@ export function initSettingsUI() {
         }
     };
 
-    attachToggle('toggleCheatSheet', SettingsService.KEYS.CHEAT_SHEET);
-    attachToggle('toggleSound', SettingsService.KEYS.SOUND);
-    attachToggle('toggleHints', SettingsService.KEYS.HINTS);
+    attachToggle('toggleCheatSheet', SettingsService.KEYS.PREF_CHEAT_SHEET);
+    attachToggle('toggleSound', SettingsService.KEYS.PREF_SOUND);
+    attachToggle('toggleHints', SettingsService.KEYS.PREF_HINTS);
 
     // Khusus untuk Cheat Sheet, langsung ubah visibilitas UI secara real-time
     const cheatToggle = qs('toggleCheatSheet');
     if (cheatToggle) {
         cheatToggle.addEventListener('change', (e) => {
-            setPref(StorageKeys.PREF_CHEAT_SHEET, e.target.checked);
             toggleCheatSheetVisibility(e.target.checked);
         });
     }

@@ -4,7 +4,7 @@ export const getProgress = async (req, res, next) => {
     try {
         const progress = await ProgressService.getProgress(req.user.id);
         if (!progress) return res.status(404).json({ message: 'Progress not found' });
-        res.json({ progress });
+        res.json(progress);
     } catch (error) {
         next(error);
     }

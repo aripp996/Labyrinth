@@ -74,6 +74,8 @@ export const AuthService = {
             console.warn('API error on logout, clearing locally anyway');
         }
         localStorage.removeItem('accessToken');
+        localStorage.removeItem('unlockedLevel');
+        localStorage.removeItem('lastLevel');
         currentUser = null;
     },
 

@@ -9,7 +9,7 @@ import {
 } from '../storage/storage.js';
 import { isBackendAvailable } from '../utils/api.js';
 
-const API_URL = 'http://localhost:3000/api/users/progress';
+const API_URL = 'http://localhost:3000/api/progress';
 
 function getHeaders() {
     const token = localStorage.getItem('accessToken');
@@ -26,6 +26,11 @@ export const ProgressService = {
             const res = await fetch(API_URL, { headers: getHeaders() });
             if (!res.ok) throw new Error('API fetch progress failed');
             const data = await res.json();
+
+            // Sync cache
+            setUnlockedLevel(data.unlockedLevel);
+            setLastLevel(data.lastLevel);
+
             return {
                 unlockedLevel: data.unlockedLevel,
                 lastLevel: data.lastLevel
