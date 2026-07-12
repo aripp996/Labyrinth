@@ -24,9 +24,6 @@ const generateTokens = (user) => {
 export const register = async (req, res) => {
     try {
         const { username, email, password } = req.body;
-        if (!username || !email || !password) {
-            return res.status(400).json({ message: 'Missing fields' });
-        }
 
         const user = await AuthService.register(username, email, password);
         const { accessToken, refreshToken } = generateTokens(user);
@@ -40,9 +37,6 @@ export const register = async (req, res) => {
 export const login = async (req, res) => {
     try {
         const { username, password } = req.body;
-        if (!username || !password) {
-            return res.status(400).json({ message: 'Missing credentials' });
-        }
 
         const user = await AuthService.login(username, password);
         const { accessToken, refreshToken } = generateTokens(user);

@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import prisma from './config/db.js';
 import authRoutes from './routes/auth.routes.js';
 import settingsRoutes from './routes/settings.routes.js';
+import progressRoutes from './routes/progress.routes.js';
 import { requestLogger } from './middleware/logging.middleware.js';
 import { errorHandler } from './middleware/error.middleware.js';
 
@@ -25,6 +26,7 @@ app.use(requestLogger);
 // Main API Routes Mounts
 app.use('/api/auth', authRoutes);
 app.use('/api/settings', settingsRoutes);
+app.use('/api/progress', progressRoutes);
 
 // Basic health route to verify db connection is working
 app.get('/health', async (req, res) => {
@@ -34,10 +36,6 @@ app.get('/health', async (req, res) => {
     } catch (error) {
         res.status(500).json({ status: 'error', database: 'disconnected', error: error.message });
     }
-});
-
-app.listen(port, () => {
-    console.log(`Server is running on http://localhost:${port}`);
 });
 
 // Global Error Handling Middleware (must be registered last)
