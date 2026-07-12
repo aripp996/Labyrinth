@@ -10,19 +10,37 @@ import { initLogin } from './auth/login.js';
 import { initRegister } from './auth/register.js';
 import { showScreen, logoutSPA } from './ui/navigation.js';
 import { toggleSettingPage, initSettingsUI } from './ui/setting.js';
-import { createEditor, getEditorValue, setEditorValue, setEditorLanguage } from './ui/editor.js';
+import { createEditor, getEditorValue, setEditorValue } from './ui/editor.js';
 import { loadLevel, registerEditorSetValue } from './game/level.js';
-import { LevelService } from './services/level.service.js';
-import { executeCode, resetGame, nextLevel, registerEditorGetValue } from './game/movement.js';
+import { executeCode, resetGame, registerEditorGetValue } from './game/movement.js';
 import { initCheatSheet, toggleCheatSheetVisibility } from './ui/cheatsheet.js';
 import { SettingsService } from './services/settings.service.js';
+import { ProgressService } from './services/progress.service.js';
 import { renderWorldMap } from './ui/world-map.js';
+import { isBackendAvailable } from './utils/api.js';
 
-async function bootstrap() {
+let editorInitialized = false;
+
+function bootstrap() {
     console.log('[TRACE] main.js bootstrap() started');
+
+    // Asynchronously ping backend once. Does not block main thread.
+    isBackendAvailable();
+
+    /* --------------------------- UI INSTANT --------------------------------------- */
+    initLanding();
+    initModal();
+    initCheatSheet('cheatSheetContainer');
+
     /* ---------------------- AUTH: LOGIN & REGISTER ---------------------- */
     initLogin({
-        onLoginSuccess: () => showScreen('menu')
+        onLoginSuccess: async () => {
+            // Lazy load user-dependent configurations ONLY after auth
+            const prefs = await SettingsService.getSettings();
+            toggleCheatSheetVisibility(prefs.cheatSheet);
+            await ProgressService.getProgress();
+            showScreen('menu');
+        }
     });
 
     initRegister({
@@ -39,26 +57,20 @@ async function bootstrap() {
         showScreen('login');
     });
 
-    /* --------------------------- UI --------------------------------------- */
-    console.log('[TRACE] Prior to initLanding');
-    initLanding();
-    initModal();
-    initCheatSheet('cheatSheetContainer');
-
-    /* --------------------------- MONACO EDITOR ---------------------------- */
-    createEditor('codeEditor', '', 'python');
-    registerEditorGetValue(getEditorValue);
-    registerEditorSetValue(setEditorValue);
-
     /* ----------------------------- MAIN MENU ------------------------------ */
     qs('btnStart').addEventListener('click', async () => {
-        // Late loading to prevent blocking the startup Landing Page
-        const prefs = await SettingsService.getSettings();
-        toggleCheatSheetVisibility(prefs.cheatSheet);
-
         showScreen('world-map');
+        // Level metadata lazy loaded inside renderWorldMap (getLevels)
         await renderWorldMap(async (index) => {
             showScreen('game');
+            // Lazy load Heavy Monaco Editor only upon entering gameplay
+            if (!editorInitialized) {
+                createEditor('codeEditor', '', 'python');
+                registerEditorGetValue(getEditorValue);
+                registerEditorSetValue(setEditorValue);
+                editorInitialized = true;
+            }
+            // Lazy load Individual JSON
             await loadLevel(index);
         });
     });
@@ -66,9 +78,7 @@ async function bootstrap() {
     qs('btnShowSetting').addEventListener('click', () => toggleSettingPage(true));
 
     qs('btnLogout').addEventListener('click', () => {
-        logoutSPA(() => {
-            // Nothing to clean up
-        });
+        logoutSPA(() => { });
     });
 
     /* ---------------------------- WORLD MAP ------------------------------- */
@@ -90,9 +100,6 @@ async function bootstrap() {
     qs('runBtn').addEventListener('click', executeCode);
     qs('resetBtnTop').addEventListener('click', resetGame);
     qs('btnOverlayReset').addEventListener('click', resetGame);
-    // nextBtn.onclick dipasang secara dinamis oleh ui/overlay.js (showEndScreen),
-    // karena aksinya berubah tergantung sukses/gagal/level terakhir.
-
 }
 
 bootstrap();
