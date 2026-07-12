@@ -16,8 +16,9 @@ model User {
   username     String   @unique
   email        String   @unique
   passwordHash String
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
 
   // Core Relations
   progress      Progress?
@@ -36,8 +37,9 @@ model Progress {
   user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   unlockedLevel Int      @default(0)
   lastLevel     Int      @default(0)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
 }
 
 model Settings {
@@ -50,8 +52,9 @@ model Settings {
   animation  Boolean  @default(true)
   language   String   @default("en")
   theme      String   @default("dark")
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  deletedAt  DateTime?
 }
 
 model LevelProgress {
@@ -63,8 +66,9 @@ model LevelProgress {
   stars       Int      @default(0)
   score       Int      @default(0)
   timeSpentMs Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
 
   @@unique([userId, levelNumber]) // A user has only one progression entry per level
 }
