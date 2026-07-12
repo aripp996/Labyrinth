@@ -47,10 +47,15 @@ export const SettingsService = {
             if (key === StorageKeys.PREF_SOUND) modelKey = 'sound';
             if (key === StorageKeys.PREF_HINTS) modelKey = 'hints';
 
+            const body = { [modelKey]: value };
+            if (key === StorageKeys.PREF_SOUND) {
+                body.music = value;
+            }
+
             const res = await fetch(API_URL, {
                 method: 'PATCH',
                 headers: getHeaders(),
-                body: JSON.stringify({ [modelKey]: value })
+                body: JSON.stringify(body)
             });
             if (!res.ok) throw new Error('API save failed');
         } catch (error) {
@@ -74,6 +79,9 @@ export const SettingsService = {
                 if (key === StorageKeys.PREF_SOUND) modelKey = 'sound';
                 if (key === StorageKeys.PREF_HINTS) modelKey = 'hints';
                 body[modelKey] = val;
+            }
+            if (settingsObj[StorageKeys.PREF_SOUND] !== undefined) {
+                body.music = settingsObj[StorageKeys.PREF_SOUND];
             }
 
             const res = await fetch(API_URL, {

@@ -18,11 +18,50 @@ import { SettingsService } from './services/settings.service.js';
 import { ProgressService } from './services/progress.service.js';
 import { renderWorldMap } from './ui/world-map.js';
 import { isBackendAvailable } from './utils/api.js';
+import { audioManager } from './assets/audio/audio-manager.js';
+
+import bgmLanding from './assets/audio/music/landing.mp3';
+import bgmWorldMap from './assets/audio/music/world-map.mp3';
+import bgmGameplay from './assets/audio/music/gameplay.mp3';
+
+import sfxClick from './assets/audio/sfx/click.mp3';
+import sfxHover from './assets/audio/sfx/hover.mp3';
+import sfxSuccess from './assets/audio/sfx/success.mp3';
+import sfxError from './assets/audio/sfx/error.mp3';
+import sfxUnlock from './assets/audio/sfx/unlock.mp3';
+import sfxPopupOpen from './assets/audio/sfx/popup-open.mp3';
+import sfxPopupClose from './assets/audio/sfx/popup-close.mp3';
+import sfxVictory from './assets/audio/sfx/victory.mp3';
 
 let editorInitialized = false;
 
+document.addEventListener('click', (e) => {
+    const target = e.target;
+
+    // Catch Generic Toggles
+    if (target.closest('input[type="checkbox"]')) {
+        audioManager.playSFX('click');
+        return;
+    }
+
+    // Catch Explicit Required Buttons
+    const authorizedIds = ['btnLandingStart', 'loginButton', 'registerButton', 'btnMapBack', 'btnBackToMap'];
+    if (authorizedIds.some(id => target.closest(`#${id}`))) {
+        audioManager.playSFX('click');
+    }
+});
+
 function bootstrap() {
     console.log('[TRACE] main.js bootstrap() started');
+
+    audioManager.preload({
+        music: { 'landing': bgmLanding, 'world-map': bgmWorldMap, 'gameplay': bgmGameplay },
+        sfx: {
+            'click': sfxClick, 'hover': sfxHover, 'success': sfxSuccess,
+            'error': sfxError, 'unlock': sfxUnlock, 'popup-open': sfxPopupOpen,
+            'popup-close': sfxPopupClose, 'victory': sfxVictory
+        }
+    });
 
     // Asynchronously ping backend once. Does not block main thread.
     isBackendAvailable();

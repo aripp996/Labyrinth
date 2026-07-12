@@ -5,6 +5,7 @@
 /* ========================================================================= */
 import { qs } from '../utils/helper.js';
 import { showModal } from './modal.js';
+import { audioManager } from '../assets/audio/audio-manager.js';
 
 const SCREENS = {
     landing: 'screen-landing',
@@ -43,6 +44,14 @@ export function showScreen(target) {
             el.classList.toggle('flex', isTarget);
         }
     });
+
+    if (target === 'menu' || target === 'world-map') {
+        audioManager.playMusic('world-map');
+    } else if (target === 'game') {
+        audioManager.playMusic('gameplay');
+    } else if (target !== 'landing') {
+        audioManager.stopMusic();
+    }
 }
 
 /**

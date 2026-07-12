@@ -3,6 +3,7 @@
 /* Modul untuk mengontrol modal konfirmasi reusable tanpa alert() / confirm()*/
 /* ========================================================================= */
 import { qs } from '../utils/helper.js';
+import { audioManager } from '../assets/audio/audio-manager.js';
 
 let activeConfirmCallback = null;
 
@@ -37,6 +38,8 @@ export function showModal({
 }) {
     activeConfirmCallback = onConfirm;
 
+    audioManager.playSFX('popup-open');
+
     // Setup UI Text
     qs('modalTitle').innerText = title;
     qs('modalMessage').innerText = message;
@@ -63,6 +66,8 @@ export function showModal({
 export function hideModal() {
     const overlay = qs('baseModal');
     const box = qs('modalContentBox');
+
+    audioManager.playSFX('popup-close');
 
     // Jalankan efek sembunyi
     overlay.classList.remove('opacity-100');

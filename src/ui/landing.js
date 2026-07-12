@@ -5,13 +5,31 @@
 import { qs } from '../utils/helper.js';
 import { showModal } from './modal.js';
 import { showScreen } from './navigation.js';
+import { audioManager } from '../assets/audio/audio-manager.js';
 
 export function initLanding() {
     console.log('[TRACE] initLanding() executed');
     const btnStart = qs('btnLandingStart');
+
+    let isLandingActive = true;
+
+    const playLandingMusic = () => {
+        if (isLandingActive) {
+            audioManager.playMusic('landing');
+        }
+        document.removeEventListener('click', playLandingMusic);
+    };
+
+    // Autoplay compliance: Wait for arbitrary DOM interaction
+    document.addEventListener('click', playLandingMusic);
+
     if (btnStart) {
         btnStart.addEventListener('click', () => {
             console.log('[TRACE] Landing Page -> Start Button Clicked!');
+
+            isLandingActive = false;
+            audioManager.stopMusic();
+
             // Tampilkan login required modal sebelum mengizinkan pemain masuk ke menu Login
             showModal({
                 title: 'Login Required',
@@ -20,7 +38,6 @@ export function initLanding() {
                 confirmText: 'Login',
                 cancelText: 'Back',
                 onConfirm: () => {
-                    // Pindah ke halaman Login jika ditekan
                     showScreen('login');
                 }
             });
