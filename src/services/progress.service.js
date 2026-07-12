@@ -1,7 +1,5 @@
 /* ========================================================================= */
 /* SERVICES / PROGRESS.SERVICE.JS                                            */
-/* Abstraction Layer untuk Progres.                                          */
-/* Di v3, modul ini akan melakukan fetch/save ke REST API per-user.          */
 /* ========================================================================= */
 import {
     getUnlockedLevel,
@@ -9,6 +7,7 @@ import {
     getLastLevel,
     setLastLevel
 } from '../storage/storage.js';
+import { isBackendAvailable } from '../utils/api.js';
 
 const API_URL = 'http://localhost:3000/api/users/progress';
 
@@ -21,11 +20,9 @@ function getHeaders() {
 }
 
 export const ProgressService = {
-    /**
-     * @returns {Promise<{unlockedLevel: number, lastLevel: number}>}
-     */
     async getProgress() {
         try {
+            if (!(await isBackendAvailable())) throw new Error('Offline mode');
             const res = await fetch(API_URL, { headers: getHeaders() });
             if (!res.ok) throw new Error('API fetch progress failed');
             const data = await res.json();
@@ -42,12 +39,9 @@ export const ProgressService = {
         }
     },
 
-    /**
-     * @param {{unlockedLevel?: number, lastLevel?: number}} progress 
-     * @returns {Promise<void>}
-     */
     async saveProgress(progress) {
         try {
+            if (!(await isBackendAvailable())) throw new Error('Offline mode');
             const res = await fetch(API_URL, {
                 method: 'PUT',
                 headers: getHeaders(),
@@ -56,20 +50,14 @@ export const ProgressService = {
             if (!res.ok) throw new Error('API put progress failed');
         } catch (error) {
             console.warn('API error, falling back to localStorage for progress PUT');
-            if (progress.unlockedLevel !== undefined) {
-                setUnlockedLevel(progress.unlockedLevel);
-            }
-            if (progress.lastLevel !== undefined) {
-                setLastLevel(progress.lastLevel);
-            }
+            if (progress.unlockedLevel !== undefined) setUnlockedLevel(progress.unlockedLevel);
+            if (progress.lastLevel !== undefined) setLastLevel(progress.lastLevel);
         }
     },
 
-    /**
-     * @returns {Promise<void>}
-     */
     async resetProgress() {
         try {
+            if (!(await isBackendAvailable())) throw new Error('Offline mode');
             const res = await fetch(API_URL, {
                 method: 'PUT',
                 headers: getHeaders(),
@@ -83,11 +71,6 @@ export const ProgressService = {
         }
     },
 
-    /**
-     * Membuka kunci level tertentu jika belum terbuka.
-     * @param {number} levelIndex 
-     * @returns {Promise<void>}
-     */
     async unlockLevel(levelIndex) {
         try {
             const currentProgress = await this.getProgress();
@@ -97,9 +80,7 @@ export const ProgressService = {
         } catch (error) {
             console.warn('API error, falling back to localStorage for progress UNLOCK');
             const currentUnlocked = getUnlockedLevel();
-            if (levelIndex > currentUnlocked) {
-                setUnlockedLevel(levelIndex);
-            }
+            if (levelIndex > currentUnlocked) setUnlockedLevel(levelIndex);
         }
     }
 };

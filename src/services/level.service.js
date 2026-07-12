@@ -1,16 +1,7 @@
 /* ========================================================================= */
 /* SERVICES / LEVEL.SERVICE.JS                                               */
 /* Abstraction Layer untuk Level Data.                                       */
-/* Di v3, modul ini akan melakukan fetch level dari REST API.                */
 /* ========================================================================= */
-
-const LEVEL_FILES = [
-    '/levels/level1.json',
-    '/levels/level2.json',
-    '/levels/level3.json',
-    '/levels/level4.json',
-    '/levels/level5.json'
-];
 
 let levelsCache = [];
 
@@ -19,31 +10,16 @@ export const LevelService = {
      * @returns {Promise<Array>}
      */
     async fetchLevels() {
-        if (levelsCache.length > 0) return levelsCache;
-
-        const responses = await Promise.all(LEVEL_FILES.map((path) => fetch(path)));
-        const fetchedLevels = await Promise.all(responses.map((res) => res.json()));
-
-        levelsCache = [...fetchedLevels];
-        const templateLevel = levelsCache[levelsCache.length - 1];
-
-        for (let i = levelsCache.length; i < 20; i++) {
-            const generatedLevel = JSON.parse(JSON.stringify(templateLevel));
-            generatedLevel.level = i + 1;
-            levelsCache.push(generatedLevel);
-        }
-
-        return levelsCache;
+        // Stubbed to avoid mass downloading levels at startup
+        return this.getLevels();
     },
 
     /**
      * @returns {Promise<Array>}
      */
     async getLevels() {
-        if (levelsCache.length === 0) {
-            await this.fetchLevels();
-        }
-        return levelsCache;
+        // Return thin references for UI population
+        return Array.from({ length: 20 }, (_, i) => ({ level: i + 1 }));
     },
 
     /**
@@ -51,19 +27,24 @@ export const LevelService = {
      * @returns {Promise<Object>}
      */
     async getLevelById(index) {
-        if (levelsCache.length === 0) {
-            await this.fetchLevels();
-        }
-        return levelsCache[index];
+        // Retrieve cached JSON to avoid repeated network requests
+        if (levelsCache[index]) return levelsCache[index];
+
+        const fileIndex = index < 5 ? index + 1 : 5;
+        const res = await fetch(`/levels/level${fileIndex}.json`);
+        const json = await res.json();
+
+        const levelData = JSON.parse(JSON.stringify(json));
+        levelData.level = index + 1;
+
+        levelsCache[index] = levelData;
+        return levelData;
     },
 
     /**
      * @returns {Promise<number>}
      */
     async getLevelCount() {
-        if (levelsCache.length === 0) {
-            await this.fetchLevels();
-        }
-        return levelsCache.length;
+        return 20;
     }
 };

@@ -39,18 +39,11 @@ async function bootstrap() {
         showScreen('login');
     });
 
-    /* --------------------------- LEVEL DATA ------------------------------ */
-    console.log('[TRACE] Awaiting LevelService.fetchLevels()');
-    await LevelService.fetchLevels();
-    console.log('[TRACE] LevelService.fetchLevels() complete');
-
     /* --------------------------- UI --------------------------------------- */
     console.log('[TRACE] Prior to initLanding');
     initLanding();
     initModal();
     initCheatSheet('cheatSheetContainer');
-    const prefs = await SettingsService.getSettings();
-    toggleCheatSheetVisibility(prefs.cheatSheet);
 
     /* --------------------------- MONACO EDITOR ---------------------------- */
     createEditor('codeEditor', '', 'python');
@@ -59,6 +52,10 @@ async function bootstrap() {
 
     /* ----------------------------- MAIN MENU ------------------------------ */
     qs('btnStart').addEventListener('click', async () => {
+        // Late loading to prevent blocking the startup Landing Page
+        const prefs = await SettingsService.getSettings();
+        toggleCheatSheetVisibility(prefs.cheatSheet);
+
         showScreen('world-map');
         await renderWorldMap(async (index) => {
             showScreen('game');
